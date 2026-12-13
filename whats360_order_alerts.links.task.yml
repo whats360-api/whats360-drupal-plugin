@@ -17,3 +17,8 @@ whats360_order_alerts.ai_tab:
   title: 'AI writer'
   route_name: whats360_order_alerts.ai_settings
   base_route: whats360_order_alerts.settings
+
+whats360_order_alerts.devices_tab:
+  title: 'Devices'
+  route_name: whats360_order_alerts.devices
+  base_route: whats360_order_alerts.settings
