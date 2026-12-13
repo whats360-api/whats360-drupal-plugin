@@ -1,0 +1,82 @@
+api_base_url: 'https://whats360.live/api/v1'
+token_source: 'config'
+token: ''
+token_key_id: ''
+instance_id: ''
+language: 'auto'
+recipients: ''
+retries: 3
+retention_days: 30
+sandbox: 0
+support_number: '201030741766'
+default_country_code: ''
+send_to_default: 0
+skip_without_customer_phone: 0
+delete_data_on_uninstall: 0
+terms_accepted: ''
+terms_accepted_at: 0
+customer_phone_field: 'telephone'
+events:
+  order_placed:
+    enabled: 1
+    recipients: ''
+    device: ''
+    templates:
+      en: "Hello {customer_name}, your order {order_number} has been received successfully.\nThe total amount is {order_total}.\nWe are now preparing your order and will notify you as soon as it ships. Thank you for shopping with us!"
+      ar: "مرحبًا {customer_name}، تم استلام طلبك رقم {order_number} بنجاح.\nقيمة الطلب {order_total}.\nبدأنا تجهيز طلبك وسنرسل إليك تحديثًا فور شحنه. شكرًا لثقتك بنا!"
+  order_processing:
+    enabled: 0
+    recipients: ''
+    device: ''
+    templates:
+      en: "Hello {customer_name}, your order {order_number} is confirmed and we have started preparing it.\nWe will send you an update as soon as it ships, and you can reply to this message at any time."
+      ar: "مرحبًا {customer_name}، تم تأكيد طلبك رقم {order_number} وبدأنا تجهيزه الآن.\nسنرسل إليك تحديثًا فور شحنه، ويمكنك الرد على هذه الرسالة في أي وقت."
+  order_shipped:
+    enabled: 0
+    recipients: ''
+    device: ''
+    templates:
+      en: "Hello {customer_name}, we are glad to let you know that your order {order_number} has shipped and is on its way to you.\nYou can follow your shipment here: {tracking_link}\nThank you for shopping with us!"
+      ar: "مرحبًا {customer_name}، يسعدنا إبلاغك بأن طلبك رقم {order_number} تم شحنه بنجاح وأصبح في طريقه إليك.\nيمكنك متابعة شحنتك من خلال الرابط التالي: {tracking_link}\nشكرًا لثقتك بنا!"
+  order_delivered:
+    enabled: 0
+    recipients: ''
+    device: ''
+    templates:
+      en: "Hello {customer_name}, your order {order_number} has been delivered successfully.\nWe hope you love what you ordered, and we would be glad to serve you again any time!"
+      ar: "مرحبًا {customer_name}، تم تسليم طلبك رقم {order_number} بنجاح.\nنتمنى أن تنال مشترياتك إعجابك، ونسعد دائمًا بخدمتك مرة أخرى!"
+  order_cancelled:
+    enabled: 0
+    recipients: ''
+    device: ''
+    templates:
+      en: "Hello {customer_name}, your order {order_number} has been cancelled.\nIf you have paid anything, the amount goes back to the same payment method, and if you need any help just reply to this message."
+      ar: "مرحبًا {customer_name}، تم إلغاء طلبك رقم {order_number}.\nإذا كنت قد دفعت أي مبلغ فسيتم استرداده إلى وسيلة الدفع نفسها، وإذا احتجت أي مساعدة رد على هذه الرسالة."
+  order_refunded:
+    enabled: 0
+    recipients: ''
+    device: ''
+    templates:
+      en: "Hello {customer_name}, the refund for your order {order_number} has been processed.\nThe amount is {order_total}, returned to the payment method you used.\nIt may take a few days to appear in your account, and if you need any help just reply to this message."
+      ar: "مرحبًا {customer_name}، تم استرداد مبلغ طلبك رقم {order_number} بنجاح.\nالمبلغ المسترد {order_total} ويعود إلى وسيلة الدفع التي استخدمتها.\nقد يستغرق ظهوره في حسابك بضعة أيام، وإذا احتجت أي مساعدة رد على هذه الرسالة."
+  order_failed:
+    enabled: 0
+    recipients: ''
+    device: ''
+    templates:
+      en: "Hello {customer_name}, the payment for your order {order_number} did not go through, and nothing has been charged.\nYou can try again from the store, and if it keeps failing just reply to this message and we will help."
+      ar: "مرحبًا {customer_name}، لم تكتمل عملية الدفع لطلبك رقم {order_number}، ولم يتم خصم أي مبلغ.\nيمكنك المحاولة مرة أخرى من المتجر، وإذا تكررت المشكلة رد على هذه الرسالة وسنساعدك."
+  order_paid:
+    enabled: 0
+    recipients: ''
+    device: ''
+    templates:
+      en: "Hello {customer_name}, we have received your payment.\nThe amount received is {order_total}.\nThank you for shopping with us!"
+      ar: "مرحبًا {customer_name}، استلمنا دفعتك بنجاح.\nالمبلغ المستلم {order_total}.\nشكرًا لثقتك بنا!"
+  order_status_changed:
+    enabled: 0
+    recipients: ''
+    device: ''
+    templates:
+      en: "Hello {customer_name}, your order {order_number} is now {order_status}."
+      ar: "مرحبًا {customer_name}، حالة طلبك رقم {order_number} أصبحت {order_status}."
