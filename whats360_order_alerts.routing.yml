@@ -1,0 +1,31 @@
+whats360_order_alerts.settings:
+  path: '/admin/config/services/whats360-order-alerts'
+  defaults:
+    _form: '\Drupal\whats360_order_alerts\Form\SettingsForm'
+    _title: 'Whats360 Order Alerts'
+  requirements:
+    _permission: 'administer whats360 order alerts'
+
+whats360_order_alerts.templates:
+  path: '/admin/config/services/whats360-order-alerts/templates'
+  defaults:
+    _form: '\Drupal\whats360_order_alerts\Form\TemplatesForm'
+    _title: 'Whats360 message templates'
+  requirements:
+    _permission: 'administer whats360 order alerts'
+
+whats360_order_alerts.test_send:
+  path: '/admin/config/services/whats360-order-alerts/test'
+  defaults:
+    _form: '\Drupal\whats360_order_alerts\Form\TestSendForm'
+    _title: 'Send a Whats360 test message'
+  requirements:
+    _permission: 'send whats360 order alerts test'
+
+whats360_order_alerts.log:
+  path: '/admin/reports/whats360-order-alerts'
+  defaults:
+    _controller: '\Drupal\whats360_order_alerts\Controller\LogController::overview'
+    _title: 'Whats360 message log'
+  requirements:
+    _permission: 'view whats360 order alerts log'
