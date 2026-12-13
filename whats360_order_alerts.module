@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * @file
+ * Whats360 Order Alerts module file.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function whats360_order_alerts_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.whats360_order_alerts':
+      return '<p>' . t('Sends a WhatsApp message from your own Whats360 account when a Drupal Commerce order is placed, paid, fulfilled or cancelled. Configure the API token, the device and the recipients under <a href=":settings">Whats360 Order Alerts</a>. Every attempt, and every skipped event, is recorded in the <a href=":log">message log</a>.', [
+        ':settings' => '/admin/config/services/whats360-order-alerts',
+        ':log' => '/admin/reports/whats360-order-alerts',
+      ]) . '</p>';
+
+    case 'whats360_order_alerts.settings':
+      return '<p>' . t('The API token is stored in configuration unless you select the Key module. Configuration is exported with your site configuration, so a token stored here ends up in exported YAML files.') . '</p>';
+  }
+}
+
+/**
+ * Implements hook_cron().
+ */
+function whats360_order_alerts_cron(): void {
+  /** @var \Drupal\whats360_order_alerts\Service\LogRepository $log */
+  $log = \Drupal::service('whats360_order_alerts.log_repository');
+  $log->pruneOldEntries();
+  $log->releaseStaleClaims();
+  $log->pruneClaims();
+  $log->closeOrphanQueued();
+}
