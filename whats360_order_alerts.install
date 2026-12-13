@@ -1,0 +1,107 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for Whats360 Order Alerts.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function whats360_order_alerts_schema(): array {
+  $schema['whats360_order_alerts_log'] = [
+    'description' => 'One row per Whats360 message attempt, skip or failure.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+      'created' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Unix timestamp of the attempt.',
+      ],
+      'event_key' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE, 'default' => ''],
+      'order_id' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => FALSE],
+      'order_number' => [
+        'type' => 'varchar',
+        'length' => 128,
+        'not null' => FALSE,
+      ],
+      'recipient' => ['type' => 'varchar', 'length' => 64, 'not null' => FALSE],
+      'status' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE, 'default' => ''],
+      'reason' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => FALSE],
+      'attempts' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      'message' => [
+        'type' => 'text',
+        'not null' => FALSE,
+        'size' => 'big',
+      ],
+      'device' => ['type' => 'varchar', 'length' => 128, 'not null' => FALSE],
+      'http_code' => ['type' => 'int', 'not null' => FALSE],
+      'provider_message_id' => ['type' => 'varchar', 'length' => 191, 'not null' => FALSE],
+      'response' => ['type' => 'text', 'not null' => FALSE, 'size' => 'big'],
+      'fingerprint' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => FALSE],
+      'context' => ['type' => 'text', 'not null' => FALSE, 'size' => 'big'],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'status' => ['status'],
+      'fingerprint' => ['fingerprint'],
+      'event_key' => ['event_key'],
+      'created' => ['created'],
+      'order_id' => ['order_id'],
+    ],
+  ];
+
+  $schema['whats360_order_alerts_claim'] = [
+    'description' => 'Atomic claims that stop the same order event from being sent twice.',
+    'fields' => [
+      'fingerprint' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE],
+      'state' => ['type' => 'varchar_ascii', 'length' => 16, 'not null' => TRUE, 'default' => 'in_progress'],
+      'created' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+      'changed' => ['type' => 'int', 'not null' => TRUE, 'default' => 0],
+      'order_id' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => FALSE],
+      'event_key' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => FALSE],
+    ],
+    'primary key' => ['fingerprint'],
+    'indexes' => [
+      'state' => ['state'],
+      'changed' => ['changed'],
+    ],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Implements hook_requirements().
+ */
+function whats360_order_alerts_requirements($phase): array {
+  $requirements = [];
+  if ($phase === 'install' || $phase === 'runtime') {
+    $commerce = \Drupal::moduleHandler()->moduleExists('commerce');
+    $requirements['whats360_order_alerts_commerce'] = [
+      'title' => t('Whats360 Order Alerts: Drupal Commerce'),
+      'value' => $commerce ? t('Installed') : t('Not installed'),
+      'severity' => $commerce ? REQUIREMENT_OK : REQUIREMENT_ERROR,
+      'description' => $commerce ? '' : t('The Commerce module is required to send order notifications.'),
+    ];
+  }
+  return $requirements;
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function whats360_order_alerts_uninstall(): void {
+  $config = \Drupal::config('whats360_order_alerts.settings');
+  $delete = (bool) $config->get('delete_data_on_uninstall');
+  $database = \Drupal::database();
+  if ($delete) {
+    $database->schema()->dropTable('whats360_order_alerts_log');
+    $database->schema()->dropTable('whats360_order_alerts_claim');
+  }
+  \Drupal::configFactory()->getEditable('whats360_order_alerts.settings')->delete();
+  \Drupal::queue('whats360_order_alerts_send')->deleteQueue();
+}
