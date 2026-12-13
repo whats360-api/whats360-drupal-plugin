@@ -62,3 +62,46 @@ whats360_order_alerts.device_action:
     _title: 'Device action'
   requirements:
     _permission: 'administer whats360 order alerts'
+
+whats360_order_alerts.campaigns:
+  path: '/admin/config/services/whats360-order-alerts/campaigns'
+  defaults:
+    _controller: '\Drupal\whats360_order_alerts\Controller\CampaignsController::overview'
+    _title: 'Whats360 campaigns'
+  requirements:
+    _permission: 'administer whats360 order alerts'
+
+whats360_order_alerts.campaign_action:
+  path: '/admin/config/services/whats360-order-alerts/campaigns/action'
+  defaults:
+    _form: '\Drupal\whats360_order_alerts\Form\CampaignForm'
+    _title: 'Campaign action'
+  requirements:
+    _permission: 'administer whats360 order alerts'
+
+whats360_order_alerts.webhook:
+  path: '/whats360/webhook'
+  defaults:
+    _controller: '\Drupal\whats360_order_alerts\Controller\WebhookController::handle'
+  methods: [POST]
+  requirements:
+    # Public route on purpose: Whats360 calls it from outside, and the
+    # controller refuses every request whose X-Webhook-Secret header does not
+    # match the secret stored in the module settings.
+    _access: 'TRUE'
+
+whats360_order_alerts.manual_send:
+  path: '/admin/config/services/whats360-order-alerts/send'
+  defaults:
+    _form: '\Drupal\whats360_order_alerts\Form\ManualSendForm'
+    _title: 'Send a Whats360 message'
+  requirements:
+    _permission: 'send whats360 order alerts test'
+
+whats360_order_alerts.reports:
+  path: '/admin/reports/whats360-order-alerts/reports'
+  defaults:
+    _controller: '\Drupal\whats360_order_alerts\Controller\ReportsController::overview'
+    _title: 'Whats360 reports'
+  requirements:
+    _permission: 'view whats360 order alerts log'
