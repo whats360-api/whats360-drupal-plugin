@@ -16,6 +16,16 @@ delete_data_on_uninstall: 0
 terms_accepted: ''
 terms_accepted_at: 0
 customer_phone_field: 'telephone'
+ai:
+  enabled: 0
+  provider: 'gemini'
+  api_key: ''
+  key_source: 'config'
+  key_id: ''
+  model: 'gemini-2.0-flash'
+  language: 'ar'
+  tone: 'friendly'
+  max_length: 320
 events:
   order_placed:
     enabled: 1
