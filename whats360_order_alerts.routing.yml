@@ -29,3 +29,20 @@ whats360_order_alerts.log:
     _title: 'Whats360 message log'
   requirements:
     _permission: 'view whats360 order alerts log'
+
+whats360_order_alerts.ai_settings:
+  path: '/admin/config/services/whats360-order-alerts/ai'
+  defaults:
+    _form: '\Drupal\whats360_order_alerts\Form\AiSettingsForm'
+    _title: 'Whats360 AI writer'
+  requirements:
+    _permission: 'administer whats360 order alerts'
+
+whats360_order_alerts.ai_draft:
+  path: '/admin/config/services/whats360-order-alerts/ai-draft'
+  defaults:
+    _controller: '\Drupal\whats360_order_alerts\Controller\AiDraftController::draft'
+  methods: [POST]
+  requirements:
+    _permission: 'use whats360 order alerts ai writer'
+    _csrf_token: 'TRUE'
