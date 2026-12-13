@@ -9,7 +9,7 @@ use Drupal\commerce_order\Entity\OrderItem;
 use Drupal\commerce_price\Price;
 use Drupal\Tests\commerce_order\Kernel\OrderKernelTestBase;
 use Drupal\whats360_order_alerts\Api\SendResult;
-use Drupal\whats360_order_alerts\Api\Whats360ClientInterface;
+use Drupal\Tests\whats360_order_alerts\StubWhats360Client;
 use Drupal\whats360_order_alerts\Service\SendService;
 
 /**
@@ -18,6 +18,11 @@ use Drupal\whats360_order_alerts\Service\SendService;
  * @group whats360_order_alerts
  */
 class CommerceEventTest extends OrderKernelTestBase {
+
+  /**
+   * The client stub.
+   */
+  protected StubWhats360Client $client;
 
   /**
    * {@inheritdoc}
@@ -61,7 +66,7 @@ class CommerceEventTest extends OrderKernelTestBase {
       'mail' => 'buyer@example.com',
       'store_id' => $this->store->id(),
       'order_items' => [$order_item],
-      'uid' => $this->user,
+      'uid' => $this->createUser()->id(),
     ]);
     $order->save();
     return $order;
@@ -153,8 +158,7 @@ class CommerceEventTest extends OrderKernelTestBase {
    * Sandbox mode records the message and sends nothing.
    */
   public function testSandboxNeverSends(): void {
-    $called = FALSE;
-    $this->useClient(NULL, $called);
+    $this->useClient(NULL);
     $this->config('whats360_order_alerts.settings')->set('sandbox', 1)->save();
     $order = $this->createOrder();
     $order->getState()->applyTransitionById('place');
@@ -164,33 +168,15 @@ class CommerceEventTest extends OrderKernelTestBase {
     $rows = $this->container->get('whats360_order_alerts.log_repository')->getEntries();
     $this->assertSame('skipped', $rows[0]['status']);
     $this->assertSame('sandbox', $rows[0]['reason']);
-    $this->assertFalse($called);
+    $this->assertFalse($this->client->called);
   }
 
   /**
    * Swaps the HTTP client for a stub.
    */
-  protected function useClient(?SendResult $result, bool &$called = FALSE): void {
-    $client = new class($result, $called) implements Whats360ClientInterface {
-
-      /**
-       * Constructs the stub.
-       */
-      public function __construct(
-        protected ?SendResult $result,
-        protected bool &$called,
-      ) {}
-
-      /**
-       * {@inheritdoc}
-       */
-      public function sendText(string $device_id, string $jid, string $message, string $idempotency_key = ''): SendResult {
-        $this->called = TRUE;
-        return $this->result ?? new SendResult(SendResult::SENT, 200, '{}', '');
-      }
-
-    };
-    $this->container->set('whats360_order_alerts.client', $client);
+  protected function useClient(?SendResult $result): void {
+    $this->client = new StubWhats360Client($result);
+    $this->container->set('whats360_order_alerts.client', $this->client);
   }
 
   /**
