@@ -1,0 +1,12 @@
+administer whats360 order alerts:
+  title: 'Administer Whats360 Order Alerts'
+  description: 'Configure the API token, device, recipients, templates, terms and sandbox mode.'
+  restrict access: true
+view whats360 order alerts log:
+  title: 'View the Whats360 message log'
+  description: 'Read the log of sent, failed and skipped messages.'
+  restrict access: true
+send whats360 order alerts test:
+  title: 'Send a Whats360 test message'
+  description: 'Send a real test message, which counts against the store API quota.'
+  restrict access: true
