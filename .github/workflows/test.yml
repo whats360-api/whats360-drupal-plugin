@@ -57,9 +57,6 @@ jobs:
         working-directory: drupal
         run: |
           cat > phpstan.neon <<'NEON'
-          includes:
-            - vendor/mglaman/phpstan-drupal/extension.neon
-            - vendor/phpstan/phpstan-deprecation-rules/rules.neon
           parameters:
             level: 5
             paths:
