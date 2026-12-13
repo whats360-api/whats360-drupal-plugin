@@ -1,0 +1,10 @@
+name: 'Whats360 Order Alerts'
+type: module
+description: 'Sends a WhatsApp message from your own Whats360 account when a Drupal Commerce order is placed, paid, fulfilled or cancelled.'
+package: Commerce
+core_version_requirement: ^11.5
+php: '>=8.3'
+configure: whats360_order_alerts.settings
+dependencies:
+  - drupal:commerce_order
+  - drupal:commerce_payment
