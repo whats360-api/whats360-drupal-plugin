@@ -1,0 +1,9 @@
+admin:
+  version: 1.0.0
+  css:
+    theme:
+      css/whats360-order-alerts.css: {}
+  js:
+    js/whats360-order-alerts.js: {}
+  dependencies:
+    - core/drupal
