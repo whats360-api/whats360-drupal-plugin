@@ -60,8 +60,8 @@ class AiWriter {
    * Gets the model name.
    */
   public function getModel(): string {
-    $model = trim((string) $this->settings->get('ai.model', 'gemini-2.0-flash'));
-    return $model === '' ? 'gemini-2.0-flash' : $model;
+    $model = trim((string) $this->settings->get('ai.model', 'gemini-2.5-flash'));
+    return $model === '' ? 'gemini-2.5-flash' : $model;
   }
 
   /**
