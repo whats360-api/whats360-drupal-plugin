@@ -17,13 +17,23 @@ function whats360_order_alerts_help($route_name, RouteMatchInterface $route_matc
 
   switch ($route_name) {
     case 'help.page.whats360_order_alerts':
+      $base_url = '/admin/config/services/whats360-order-alerts';
       $items = [
-        t('<a href=":url">Connection</a>: the API base URL, the device ID, the token, the language and the default recipients.', [':url' => '/admin/config/services/whats360-order-alerts']),
-        t('<a href=":url">Events and templates</a>: one switch and one template per order event, in Arabic and English.', [':url' => '/admin/config/services/whats360-order-alerts/templates']),
-        t('<a href=":url">Test send</a> and <a href=":manual">manual send</a>: prove the device, then send a text, image, video, audio file or document by hand.', [':url' => '/admin/config/services/whats360-order-alerts/test', ':manual' => '/admin/config/services/whats360-order-alerts/send']),
-        t('<a href=":url">AI writer</a>: draft a template with your own Gemini key. Only placeholder names leave the site.', [':url' => '/admin/config/services/whats360-order-alerts/ai']),
-        t('<a href=":url">Devices</a> and <a href=":campaigns">campaigns</a>: manage the numbers on the account and run a bulk campaign.', [':url' => '/admin/config/services/whats360-order-alerts/devices', ':campaigns' => '/admin/config/services/whats360-order-alerts/campaigns']),
-        t('<a href=":log">Message log</a> and <a href=":reports">reports</a>: every attempt with its status, plus totals per status and per day.', [':log' => '/admin/reports/whats360-order-alerts', ':reports' => '/admin/reports/whats360-order-alerts/reports']),
+        t('<a href=":url">Connection</a>: the API base URL, the device ID, the token, the language and the default recipients.', [':url' => $base_url]),
+        t('<a href=":url">Events and templates</a>: one switch and one template per order event, in Arabic and English.', [':url' => $base_url . '/templates']),
+        t('<a href=":url">Test send</a> and <a href=":manual">manual send</a>: prove the device, then send a text, image, video, audio file or document by hand.', [
+          ':url' => $base_url . '/test',
+          ':manual' => $base_url . '/send',
+        ]),
+        t('<a href=":url">AI writer</a>: draft a template with your own Gemini key. Only placeholder names leave the site.', [':url' => $base_url . '/ai']),
+        t('<a href=":url">Devices</a> and <a href=":campaigns">campaigns</a>: manage the numbers on the account and run a bulk campaign.', [
+          ':url' => $base_url . '/devices',
+          ':campaigns' => $base_url . '/campaigns',
+        ]),
+        t('<a href=":log">Message log</a> and <a href=":reports">reports</a>: every attempt with its status, plus totals per status and per day.', [
+          ':log' => '/admin/reports/whats360-order-alerts',
+          ':reports' => '/admin/reports/whats360-order-alerts/reports',
+        ]),
       ];
 
       return [
@@ -31,12 +41,12 @@ function whats360_order_alerts_help($route_name, RouteMatchInterface $route_matc
         '#title' => t('Whats360 Order Alerts'),
         '#items' => $items,
         '#suffix' => '<p>' . t('Messages are sent by a queue worker after the order is saved, never inside the checkout request. Retries follow 60 s, 300 s and 900 s, an ordinary 4xx is not retried, and a duplicate fingerprint stops a second message for the same event. Turn on sandbox mode on a staging copy: it blocks every outgoing request.') . '</p>'
-        . '<p>' . t('Documentation: <a href=":en">user guide (English)</a> · <a href=":ar">دليل المستخدم بالعربي</a> · <a href=":status">implementation status</a> · <a href=":test">test report</a>.', [
-          ':en' => $base . '/en/guide.md',
-          ':ar' => $base . '/ar/guide.md',
-          ':status' => $base . '/STATUS.md',
-          ':test' => $base . '/TEST-REPORT.md',
-        ]) . '</p>',
+          . '<p>' . t('Documentation: <a href=":en">user guide (English)</a> · <a href=":ar">دليل المستخدم بالعربي</a> · <a href=":status">implementation status</a> · <a href=":test">test report</a>.', [
+            ':en' => $base . '/en/guide.md',
+            ':ar' => $base . '/ar/guide.md',
+            ':status' => $base . '/STATUS.md',
+            ':test' => $base . '/TEST-REPORT.md',
+          ]) . '</p>',
       ];
 
     case 'whats360_order_alerts.settings':
