@@ -24,7 +24,7 @@ ai:
   api_key: ''
   key_source: 'config'
   key_id: ''
-  model: 'gemini-2.0-flash'
+  model: 'gemini-2.5-flash'
   language: 'ar'
   tone: 'friendly'
   max_length: 320
