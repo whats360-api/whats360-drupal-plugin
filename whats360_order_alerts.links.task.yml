@@ -1,0 +1,14 @@
+whats360_order_alerts.settings_tab:
+  title: 'Connection'
+  route_name: whats360_order_alerts.settings
+  base_route: whats360_order_alerts.settings
+
+whats360_order_alerts.templates_tab:
+  title: 'Events and templates'
+  route_name: whats360_order_alerts.templates
+  base_route: whats360_order_alerts.settings
+
+whats360_order_alerts.test_tab:
+  title: 'Test send'
+  route_name: whats360_order_alerts.test_send
+  base_route: whats360_order_alerts.settings
