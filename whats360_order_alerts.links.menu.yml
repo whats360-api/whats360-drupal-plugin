@@ -1,0 +1,11 @@
+whats360_order_alerts.settings:
+  title: 'Whats360 Order Alerts'
+  description: 'Send WhatsApp messages from your Whats360 account when Commerce order events happen.'
+  parent: system.admin_config_services
+  route_name: whats360_order_alerts.settings
+
+whats360_order_alerts.log:
+  title: 'Whats360 message log'
+  description: 'Every Whats360 message attempt and every skipped event.'
+  parent: system.admin_reports
+  route_name: whats360_order_alerts.log
