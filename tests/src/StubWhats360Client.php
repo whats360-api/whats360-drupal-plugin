@@ -75,6 +75,69 @@ class StubWhats360Client implements Whats360ClientInterface {
   /**
    * {@inheritdoc}
    */
+  public function listCampaigns(string $device_id): ApiResult {
+    return new ApiResult(TRUE, 200, ['campaigns' => []]);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function campaignStatus(string $device_id, string $campaign_id): ApiResult {
+    return new ApiResult(TRUE, 200, ['status' => 'running']);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function createCampaign(string $device_id, array $fields): ApiResult {
+    return new ApiResult(TRUE, 200, []);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function addCampaignRecipients(string $device_id, string $campaign_id, array $recipients): ApiResult {
+    return new ApiResult(TRUE, 200, []);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function startCampaign(string $device_id, string $campaign_id): ApiResult {
+    return new ApiResult(TRUE, 200, []);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function pauseCampaign(string $device_id, string $campaign_id): ApiResult {
+    return new ApiResult(TRUE, 200, []);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function resumeCampaign(string $device_id, string $campaign_id): ApiResult {
+    return new ApiResult(TRUE, 200, []);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function stopCampaign(string $device_id, string $campaign_id): ApiResult {
+    return new ApiResult(TRUE, 200, []);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function deleteCampaign(string $device_id, string $campaign_id): ApiResult {
+    return new ApiResult(TRUE, 200, []);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function listInstances(): ApiResult {
     return new ApiResult(TRUE, 200, ['instances' => []]);
   }
