@@ -23,6 +23,10 @@ services:
     class: Drupal\whats360_order_alerts\Service\AiWriter
     arguments: ['@http_client', '@config.factory', '@module_handler', '@whats360_order_alerts.settings', '@?key.repository']
 
+  whats360_order_alerts.webhook_controller:
+    class: Drupal\whats360_order_alerts\Controller\WebhookController
+    arguments: ['@whats360_order_alerts.settings', '@event_dispatcher', '@whats360_order_alerts.redactor', '@logger.channel.whats360_order_alerts']
+
   whats360_order_alerts.media_url_guard:
     class: Drupal\whats360_order_alerts\Api\MediaUrlGuard
     arguments: ['@http_client']
