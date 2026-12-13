@@ -1,0 +1,115 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }} / Drupal ${{ matrix.drupal }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4']
+        drupal: ['^11.5']
+    steps:
+      - name: Check out the module
+        uses: actions/checkout@v4
+        with:
+          path: module
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: sqlite3, pdo_sqlite, gd, mbstring
+          coverage: none
+
+      - name: Create a Drupal project
+        run: |
+          composer create-project drupal/recommended-project:^11.5 drupal --no-interaction
+          cd drupal
+          composer config --no-plugins allow-plugins.composer/installers true
+          composer config --no-plugins allow-plugins.drupal/core-composer-scaffold true
+          composer config --no-plugins allow-plugins.drupal/core-project-message true
+          composer config --no-plugins allow-plugins.phpstan/extension-installer true
+          composer config minimum-stability dev
+          composer config prefer-stable true
+          composer require --no-interaction "drupal/core-recommended:${{ matrix.drupal }}" "drupal/commerce:^3.4" "drupal/key:^1.20" drupal/core-dev:^11.5 --with-all-dependencies
+          composer require --no-interaction --dev drupal/coder mglaman/phpstan-drupal phpstan/phpstan-deprecation-rules
+          composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer require --no-interaction --dev dealerdirect/phpcodesniffer-composer-installer
+          cp -r ../module web/modules/custom/whats360_order_alerts
+
+      - name: PHP_CodeSniffer (Drupal + DrupalPractice)
+        working-directory: drupal
+        run: vendor/bin/phpcs --standard=Drupal,DrupalPractice --extensions=php,module,install,yml --ignore=*/tests/*,*/.github/* web/modules/custom/whats360_order_alerts
+
+      - name: PHPStan
+        working-directory: drupal
+        run: |
+          cat > phpstan.neon <<'NEON'
+          includes:
+            - vendor/mglaman/phpstan-drupal/extension.neon
+            - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+          parameters:
+            level: 5
+            paths:
+              - web/modules/custom/whats360_order_alerts
+            excludePaths:
+              - web/modules/custom/whats360_order_alerts/tests
+          NEON
+          vendor/bin/phpstan analyse -c phpstan.neon --memory-limit=1G
+
+      - name: PHPUnit (Unit + Kernel)
+        working-directory: drupal
+        env:
+          SIMPLETEST_DB: sqlite://localhost//tmp/test.sqlite
+          BROWSERTEST_OUTPUT_DIRECTORY: /tmp
+        run: |
+          cat > phpunit.xml <<'XML'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <phpunit bootstrap="web/core/tests/bootstrap.php" colors="true">
+            <php>
+              <ini name="error_reporting" value="32767"/>
+              <env name="SIMPLETEST_DB" value="sqlite://localhost//tmp/test.sqlite"/>
+              <env name="BROWSERTEST_OUTPUT_DIRECTORY" value="/tmp"/>
+            </php>
+            <testsuites>
+              <testsuite name="whats360">
+                <directory>web/modules/custom/whats360_order_alerts/tests/src/Unit</directory>
+                <directory>web/modules/custom/whats360_order_alerts/tests/src/Kernel</directory>
+              </testsuite>
+            </testsuites>
+          </phpunit>
+          XML
+          vendor/bin/phpunit -c phpunit.xml
+
+      - name: PHPUnit (Functional)
+        working-directory: drupal
+        env:
+          SIMPLETEST_BASE_URL: http://127.0.0.1:8888
+          SIMPLETEST_DB: sqlite://localhost//tmp/functional.sqlite
+        run: |
+          php -S 127.0.0.1:8888 -t web > /tmp/server.log 2>&1 &
+          sleep 3
+          cat > phpunit-functional.xml <<'XML'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <phpunit bootstrap="web/core/tests/bootstrap.php" colors="true">
+            <php>
+              <ini name="error_reporting" value="32767"/>
+              <env name="SIMPLETEST_BASE_URL" value="http://127.0.0.1:8888"/>
+              <env name="SIMPLETEST_DB" value="sqlite://localhost//tmp/functional.sqlite"/>
+              <env name="BROWSERTEST_OUTPUT_DIRECTORY" value="/tmp"/>
+            </php>
+            <testsuites>
+              <testsuite name="whats360-functional">
+                <directory>web/modules/custom/whats360_order_alerts/tests/src/Functional</directory>
+              </testsuite>
+            </testsuites>
+          </phpunit>
+          XML
+          vendor/bin/phpunit -c phpunit-functional.xml
