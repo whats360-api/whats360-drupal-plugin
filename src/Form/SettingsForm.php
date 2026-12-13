@@ -228,6 +228,7 @@ class SettingsForm extends ConfigFormBase {
       $config->set('terms_accepted_at', $this->time->getRequestTime());
     }
     $config->save();
+    $this->messenger()->addStatus($this->t('The Whats360 settings have been saved.'));
 
     parent::submitForm($form, $form_state);
   }
