@@ -10,3 +10,7 @@ send whats360 order alerts test:
   title: 'Send a Whats360 test message'
   description: 'Send a real test message, which counts against the store API quota.'
   restrict access: true
+use whats360 order alerts ai writer:
+  title: 'Use the Whats360 AI writer'
+  description: 'Ask for a message draft. The draft spends the merchant own Gemini quota.'
+  restrict access: true
