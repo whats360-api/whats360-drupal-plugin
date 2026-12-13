@@ -1,0 +1,80 @@
+whats360_order_alerts.settings:
+  type: config_object
+  label: 'Whats360 Order Alerts settings'
+  mapping:
+    api_base_url:
+      type: string
+      label: 'API base URL'
+    token_source:
+      type: string
+      label: 'Token source (config or key)'
+    token:
+      type: string
+      label: 'API token'
+    token_key_id:
+      type: string
+      label: 'Key module key ID'
+    instance_id:
+      type: string
+      label: 'Device (instance) ID'
+    language:
+      type: string
+      label: 'Message language, or auto'
+    recipients:
+      type: string
+      label: 'Default recipients'
+    retries:
+      type: integer
+      label: 'Maximum attempts'
+    retention_days:
+      type: integer
+      label: 'Log retention in days'
+    sandbox:
+      type: boolean
+      label: 'Sandbox mode'
+    support_number:
+      type: string
+      label: 'Support number'
+    default_country_code:
+      type: string
+      label: 'Default country calling code'
+    send_to_default:
+      type: boolean
+      label: 'Send to the order customer phone'
+    skip_without_customer_phone:
+      type: boolean
+      label: 'Skip orders without a usable phone'
+    delete_data_on_uninstall:
+      type: boolean
+      label: 'Delete data on uninstall'
+    terms_accepted:
+      type: string
+      label: 'Terms accepted'
+    terms_accepted_at:
+      type: integer
+      label: 'Terms accepted timestamp'
+    customer_phone_field:
+      type: string
+      label: 'Billing profile phone field'
+    events:
+      type: sequence
+      label: 'Per-event settings'
+      sequence:
+        type: mapping
+        label: 'Event settings'
+        mapping:
+          enabled:
+            type: boolean
+            label: 'Enabled'
+          recipients:
+            type: string
+            label: 'Recipients'
+          device:
+            type: string
+            label: 'Device ID'
+          templates:
+            type: sequence
+            label: 'Message templates per language'
+            sequence:
+              type: string
+              label: 'Message template'
