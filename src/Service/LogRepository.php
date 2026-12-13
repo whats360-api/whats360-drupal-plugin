@@ -224,6 +224,29 @@ class LogRepository {
   }
 
   /**
+   * Counts rows per day and status for the last N days.
+   *
+   * @return array
+   *   Keyed by Y-m-d, each with sent, failed, skipped, unknown and queued.
+   */
+  public function countByDay(int $days = 7): array {
+    $since = $this->time->getRequestTime() - ($days * 86400);
+    $query = $this->database->select(self::LOG_TABLE, 'l');
+    $query->fields('l', ['created', 'status']);
+    $query->condition('created', $since, '>=');
+    $rows = $query->execute()->fetchAll(FetchAs::Associative);
+    // The day is computed in PHP, so the query works on every database.
+    $out = [];
+    foreach ($rows as $row) {
+      $day = gmdate('Y-m-d', (int) $row['created']);
+      $status = (string) $row['status'];
+      $out[$day][$status] = ($out[$day][$status] ?? 0) + 1;
+    }
+    krsort($out);
+    return $out;
+  }
+
+  /**
    * Counts rows per status, for the whole table.
    */
   public function countByStatus(): array {
