@@ -164,7 +164,7 @@ Sandbox mode blocks every outgoing HTTP request to Whats360 and records what wou
 
 ## Try it
 
-Sign up at https://whats360.live and your account is activated instantly: try it yourself. A 48-hour free trial with all features, no card required.
+Sign up at https://whats360.live and your account is activated instantly: try it yourself. Plans start at 350 EGP/month (about $6), with a 48-hour free trial with all features and no card required.
 
 ## Links
 
