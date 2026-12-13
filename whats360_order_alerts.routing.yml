@@ -46,3 +46,19 @@ whats360_order_alerts.ai_draft:
   requirements:
     _permission: 'use whats360 order alerts ai writer'
     _csrf_token: 'TRUE'
+
+whats360_order_alerts.devices:
+  path: '/admin/config/services/whats360-order-alerts/devices'
+  defaults:
+    _controller: '\Drupal\whats360_order_alerts\Controller\DevicesController::overview'
+    _title: 'Whats360 devices'
+  requirements:
+    _permission: 'administer whats360 order alerts'
+
+whats360_order_alerts.device_action:
+  path: '/admin/config/services/whats360-order-alerts/devices/action'
+  defaults:
+    _form: '\Drupal\whats360_order_alerts\Form\DeviceActionForm'
+    _title: 'Device action'
+  requirements:
+    _permission: 'administer whats360 order alerts'
