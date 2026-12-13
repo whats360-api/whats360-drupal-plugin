@@ -13,15 +13,40 @@ use Drupal\Core\Routing\RouteMatchInterface;
  * Implements hook_help().
  */
 function whats360_order_alerts_help($route_name, RouteMatchInterface $route_match) {
+  $base = 'https://github.com/whats360-api/whats360-drupal-plugin/blob/main/docs';
+
   switch ($route_name) {
     case 'help.page.whats360_order_alerts':
-      return '<p>' . t('Sends a WhatsApp message from your own Whats360 account when a Drupal Commerce order is placed, paid, fulfilled or cancelled. Configure the API token, the device and the recipients under <a href=":settings">Whats360 Order Alerts</a>. Every attempt, and every skipped event, is recorded in the <a href=":log">message log</a>.', [
-        ':settings' => '/admin/config/services/whats360-order-alerts',
-        ':log' => '/admin/reports/whats360-order-alerts',
-      ]) . '</p>';
+      $items = [
+        t('<a href=":url">Connection</a>: the API base URL, the device ID, the token, the language and the default recipients.', [':url' => '/admin/config/services/whats360-order-alerts']),
+        t('<a href=":url">Events and templates</a>: one switch and one template per order event, in Arabic and English.', [':url' => '/admin/config/services/whats360-order-alerts/templates']),
+        t('<a href=":url">Test send</a> and <a href=":manual">manual send</a>: prove the device, then send a text, image, video, audio file or document by hand.', [':url' => '/admin/config/services/whats360-order-alerts/test', ':manual' => '/admin/config/services/whats360-order-alerts/send']),
+        t('<a href=":url">AI writer</a>: draft a template with your own Gemini key. Only placeholder names leave the site.', [':url' => '/admin/config/services/whats360-order-alerts/ai']),
+        t('<a href=":url">Devices</a> and <a href=":campaigns">campaigns</a>: manage the numbers on the account and run a bulk campaign.', [':url' => '/admin/config/services/whats360-order-alerts/devices', ':campaigns' => '/admin/config/services/whats360-order-alerts/campaigns']),
+        t('<a href=":log">Message log</a> and <a href=":reports">reports</a>: every attempt with its status, plus totals per status and per day.', [':log' => '/admin/reports/whats360-order-alerts', ':reports' => '/admin/reports/whats360-order-alerts/reports']),
+      ];
+
+      return [
+        '#theme' => 'item_list',
+        '#title' => t('Whats360 Order Alerts'),
+        '#items' => $items,
+        '#suffix' => '<p>' . t('Messages are sent by a queue worker after the order is saved, never inside the checkout request. Retries follow 60 s, 300 s and 900 s, an ordinary 4xx is not retried, and a duplicate fingerprint stops a second message for the same event. Turn on sandbox mode on a staging copy: it blocks every outgoing request.') . '</p>'
+        . '<p>' . t('Documentation: <a href=":en">user guide (English)</a> · <a href=":ar">دليل المستخدم بالعربي</a> · <a href=":status">implementation status</a> · <a href=":test">test report</a>.', [
+          ':en' => $base . '/en/guide.md',
+          ':ar' => $base . '/ar/guide.md',
+          ':status' => $base . '/STATUS.md',
+          ':test' => $base . '/TEST-REPORT.md',
+        ]) . '</p>',
+      ];
 
     case 'whats360_order_alerts.settings':
       return '<p>' . t('The API token is stored in configuration unless you select the Key module. Configuration is exported with your site configuration, so a token stored here ends up in exported YAML files.') . '</p>';
+
+    case 'whats360_order_alerts.templates':
+      return '<p>' . t('Use {customer_name}, {order_number}, {order_total}, {order_status}, {site_name}, {order_url} and {tracking_link}. A line that ends up empty is dropped, and a "Label: {placeholder}" line is dropped whole when the placeholder has no value.') . '</p>';
+
+    case 'whats360_order_alerts.webhook':
+      return '<p>' . t('Send the same secret in the X-Webhook-Secret header. A wrong secret gets a 403 and the refusal is logged.') . '</p>';
   }
 }
 
