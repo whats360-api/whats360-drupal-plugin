@@ -19,6 +19,10 @@ services:
     class: Drupal\whats360_order_alerts\Api\Whats360Client
     arguments: ['@http_client', '@logger.channel.whats360_order_alerts', '@whats360_order_alerts.settings', '@whats360_order_alerts.redactor']
 
+  whats360_order_alerts.ai_writer:
+    class: Drupal\whats360_order_alerts\Service\AiWriter
+    arguments: ['@http_client', '@config.factory', '@module_handler', '@whats360_order_alerts.settings', '@?key.repository']
+
   whats360_order_alerts.template_renderer:
     class: Drupal\whats360_order_alerts\Service\TemplateRenderer
 
