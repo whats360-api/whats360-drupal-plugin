@@ -23,6 +23,14 @@ services:
     class: Drupal\whats360_order_alerts\Service\AiWriter
     arguments: ['@http_client', '@config.factory', '@module_handler', '@whats360_order_alerts.settings', '@?key.repository']
 
+  whats360_order_alerts.media_url_guard:
+    class: Drupal\whats360_order_alerts\Api\MediaUrlGuard
+    arguments: ['@http_client']
+
+  whats360_order_alerts.media_sender:
+    class: Drupal\whats360_order_alerts\Service\MediaSender
+    arguments: ['@whats360_order_alerts.client', '@whats360_order_alerts.media_url_guard']
+
   whats360_order_alerts.template_renderer:
     class: Drupal\whats360_order_alerts\Service\TemplateRenderer
 
