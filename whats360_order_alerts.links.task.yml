@@ -22,3 +22,18 @@ whats360_order_alerts.devices_tab:
   title: 'Devices'
   route_name: whats360_order_alerts.devices
   base_route: whats360_order_alerts.settings
+
+whats360_order_alerts.campaigns_tab:
+  title: 'Campaigns'
+  route_name: whats360_order_alerts.campaigns
+  base_route: whats360_order_alerts.settings
+
+whats360_order_alerts.manual_send_tab:
+  title: 'Manual send'
+  route_name: whats360_order_alerts.manual_send
+  base_route: whats360_order_alerts.settings
+
+whats360_order_alerts.reports_tab:
+  title: 'Reports'
+  route_name: whats360_order_alerts.reports
+  base_route: whats360_order_alerts.log
