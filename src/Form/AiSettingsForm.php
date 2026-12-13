@@ -76,7 +76,7 @@ class AiSettingsForm extends ConfigFormBase {
     $form['ai_model'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Model'),
-      '#default_value' => (string) $config->get('ai.model') ?: 'gemini-2.0-flash',
+      '#default_value' => (string) $config->get('ai.model') ?: 'gemini-2.5-flash',
     ];
     $form['ai_language'] = [
       '#type' => 'select',
