@@ -46,6 +46,7 @@ jobs:
             drupal/coder \
             mglaman/phpstan-drupal \
             phpstan/phpstan-deprecation-rules
+          mkdir -p web/modules/custom
           cp -r ../module web/modules/custom/whats360_order_alerts
 
       - name: PHP_CodeSniffer (Drupal + DrupalPractice)
