@@ -56,6 +56,12 @@ whats360_order_alerts.settings:
     customer_phone_field:
       type: string
       label: 'Billing profile phone field'
+    webhook_enabled:
+      type: boolean
+      label: 'Accept incoming webhook events'
+    webhook_secret:
+      type: string
+      label: 'Webhook secret'
     ai:
       type: mapping
       label: 'AI writer settings'
