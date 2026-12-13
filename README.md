@@ -162,6 +162,10 @@ Sandbox mode blocks every outgoing HTTP request to Whats360 and records what wou
 
 **Where do I get the token and the device ID?** On the Developers page of your Whats360 dashboard.
 
+## Try it
+
+Sign up at https://whats360.live and your account is activated instantly: try it yourself. A 48-hour free trial with all features, no card required.
+
 ## Links
 
 - Website: https://whats360.live
