@@ -66,3 +66,17 @@
 - `commerce_order.post_transition` بيطلع بعد حفظ حقل الحالة، والانتقالات بتعتمد على الـworkflow.
 - `FailedPaymentEvent::getPayment()` بترجع NULL مسموح.
 - `whats360.live/developers` ورا تسجيل الدخول؛ المرجع العام مش متاح.
+
+## حساب drupal.org (معلّق على تأكيد مجتمعي)
+
+| الخطوة | الحالة | التفاصيل |
+|---|---|---|
+| إنشاء الحساب | **تم** | المستخدم أنشأه: `whats360` · `info@whats360.live` · البروفايل https://www.drupal.org/u/whats360 · uid 3874591 |
+| تأكيد الإيميل | **تم** | رابط التفعيل من صندوق info@whats360.live فتح صفحة «Email address verified» |
+| قبول شروط الخدمة | **تم** | `I have read and accept Drupal.org Terms of Service and Privacy Policy` محفوظ على البروفايل |
+| حالة الحساب | **لسه unconfirmed** | «Your account is not yet confirmed and has some limitations» |
+| إنشاء المشروع | **محجوب** | `https://www.drupal.org/project/add` → 403 Access denied |
+| سلاك دروبال | **محجوب** | `drupal.slack.com/signup` مقفول على نطاقات معيّنة؛ info@whats360.live مرفوض، والصفحة بتقول اطلب دعوة من مدير الـworkspace |
+| طلب تأكيد رسمي | **اتبعت** | فورم «Drupal.org support» على https://new.drupal.org/contact/drupal_org_support — رسالة قصيرة بلينك البروفايل والمستودع، والفورم رجّع للصفحة الرئيسية بعد الإرسال |
+
+الخطوة الجاية: أول ما الحساب يتأكد → إنشاء مشروع `whats360_order_alerts` → طلب Git access → أول commit + tag 1.0.0 → التقديم للمراجعة.
