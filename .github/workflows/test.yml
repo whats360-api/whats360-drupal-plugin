@@ -36,12 +36,16 @@ jobs:
           composer config --no-plugins allow-plugins.drupal/core-composer-scaffold true
           composer config --no-plugins allow-plugins.drupal/core-project-message true
           composer config --no-plugins allow-plugins.phpstan/extension-installer true
-          composer config minimum-stability dev
-          composer config prefer-stable true
-          composer require --no-interaction "drupal/core-recommended:${{ matrix.drupal }}" "drupal/commerce:^3.4" "drupal/key:^1.20" drupal/core-dev:^11.5 --with-all-dependencies
-          composer require --no-interaction --dev drupal/coder mglaman/phpstan-drupal phpstan/phpstan-deprecation-rules
           composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
-          composer require --no-interaction --dev dealerdirect/phpcodesniffer-composer-installer
+          composer require --no-interaction --with-all-dependencies \
+            "drupal/core-recommended:${{ matrix.drupal }}" \
+            "drupal/commerce:^3.4" \
+            "drupal/key:^1.20" \
+            "drupal/core-dev:${{ matrix.drupal }}"
+          composer require --no-interaction --dev --with-all-dependencies \
+            drupal/coder \
+            mglaman/phpstan-drupal \
+            phpstan/phpstan-deprecation-rules
           cp -r ../module web/modules/custom/whats360_order_alerts
 
       - name: PHP_CodeSniffer (Drupal + DrupalPractice)
