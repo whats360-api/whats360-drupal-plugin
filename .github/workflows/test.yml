@@ -41,6 +41,7 @@ jobs:
             "drupal/core-recommended:${{ matrix.drupal }}" \
             "drupal/commerce:^3.4" \
             "drupal/key:^1.20" \
+            "drupal/commerce_shipping:^1.0" \
             "drupal/core-dev:${{ matrix.drupal }}"
           composer require --no-interaction --dev --with-all-dependencies \
             drupal/coder \
