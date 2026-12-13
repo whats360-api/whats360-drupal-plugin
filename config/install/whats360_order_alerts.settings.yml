@@ -16,6 +16,8 @@ delete_data_on_uninstall: 0
 terms_accepted: ''
 terms_accepted_at: 0
 customer_phone_field: 'telephone'
+webhook_enabled: 0
+webhook_secret: ''
 ai:
   enabled: 0
   provider: 'gemini'
