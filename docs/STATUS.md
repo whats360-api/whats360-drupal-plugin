@@ -80,3 +80,14 @@
 | طلب تأكيد رسمي | **اتبعت** | فورم «Drupal.org support» على https://new.drupal.org/contact/drupal_org_support — رسالة قصيرة بلينك البروفايل والمستودع، والفورم رجّع للصفحة الرئيسية بعد الإرسال |
 
 الخطوة الجاية: أول ما الحساب يتأكد → إنشاء مشروع `whats360_order_alerts` → طلب Git access → أول commit + tag 1.0.0 → التقديم للمراجعة.
+
+## التسويق (14 ديسمبر 2026)
+
+| القناة | الحالة | الرابط |
+|---|---|---|
+| Packagist | منشور | https://packagist.org/packages/whats360/whats360-order-alerts |
+| dev.to | حساب + مقال منشور | https://dev.to/whats360api/whatsapp-order-alerts-for-drupal-commerce-queue-worker-atomic-claim-no-double-sends-4h4n |
+| Hashnode | حساب + مقال منشور | https://whats360.hashnode.dev/whatsapp-order-alerts-the-three-failures-that-matter-once-you-send-order-events-to-customers |
+| GitHub | الدليل العربي الكامل PDF (14 صفحة) | https://github.com/whats360-api/whats360-drupal-plugin/blob/main/docs/ar/whats360-order-alerts-ar.pdf |
+
+اللي لسه محتاج المستخدم: ديسكورد (كابتشا)، فك تعطيل حساب ووردبريس، تأكيد حساب دروبال، وصندوق info@whats360.live.
