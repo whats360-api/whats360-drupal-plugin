@@ -7,7 +7,7 @@ namespace Drupal\whats360_order_alerts\Form;
 use Drupal\Core\Access\CsrfTokenGenerator;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\Core\Routing\Url;
+use Drupal\Core\Url;
 use Drupal\whats360_order_alerts\Service\Settings;
 use Drupal\whats360_order_alerts\Service\TemplateRenderer;
 
