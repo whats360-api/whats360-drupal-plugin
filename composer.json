@@ -1,0 +1,38 @@
+{
+  "name": "whats360/whats360-order-alerts",
+  "description": "Sends a WhatsApp message from your own Whats360 account when a Drupal Commerce order is placed, paid, shipped, delivered, cancelled, refunded or fails.",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://github.com/whats360-api/whats360-drupal-plugin",
+  "keywords": ["Drupal", "Commerce", "WhatsApp", "Whats360", "order notifications"],
+  "support": {
+    "issues": "https://github.com/whats360-api/whats360-drupal-plugin/issues",
+    "source": "https://github.com/whats360-api/whats360-drupal-plugin"
+  },
+  "require": {
+    "drupal/core": "^11.5",
+    "drupal/commerce": "^3.0"
+  },
+  "extra": {
+    "drupal": {
+      "version": "1.0.0"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "Drupal\\whats360_order_alerts\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Drupal\\Tests\\whats360_order_alerts\\": "tests/src/"
+    }
+  },
+  "scripts": {
+    "phpcs": "phpcs --standard=Drupal,DrupalPractice --extensions=php,module,install,yml --ignore=*/tests/*,*/.github/* .",
+    "phpstan": "phpstan analyse --level=5 src"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
