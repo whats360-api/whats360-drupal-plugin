@@ -72,8 +72,9 @@ class AiWriter {
     return sprintf(
       "Write one short WhatsApp order message template for the event \"%s\" in %s, tone: %s.\n"
       . "Use only these placeholders: %s.\n"
-      . "Do not invent placeholders. Do not include links other than {tracking_link} and {order_url}. "
-      . "Return the message text only, no quotes, no explanation, at most %d characters.",
+      . "Do not invent placeholders. Do not include links other than "
+      . "{tracking_link} and {order_url}. Return the message text only, "
+      . "no quotes, no explanation, at most %d characters.",
       $event_key,
       $language === 'ar' ? 'Arabic' : 'English',
       $tone,
@@ -86,7 +87,8 @@ class AiWriter {
    * Asks Gemini for one draft.
    *
    * @return array
-   *   Either ['ok' => TRUE, 'text' => string] or ['ok' => FALSE, 'error' => string].
+   *   Either ['ok' => TRUE, 'text' => string], or ['ok' => FALSE, 'error'
+   *   => string].
    */
   public function draft(string $event_key, string $language, string $tone, int $max_length): array {
     $api_key = $this->getApiKey();
