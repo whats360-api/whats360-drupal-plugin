@@ -32,7 +32,7 @@ Every Drupal Commerce store already sends email. Almost nobody reads it. In mark
 ### Install
 
 ```bash
-composer require drupal/whats360_order_alerts
+composer require whats360/whats360-order-alerts
 drush en whats360_order_alerts
 ```
 
