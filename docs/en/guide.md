@@ -14,7 +14,7 @@ Tested on Drupal 11.5.0 with Commerce 3.4.0 and PHP 8.4; PHP 8.3 is covered by t
 
 ## Install
 
-1. `composer require drupal/whats360_order_alerts` (or place the module in `modules/custom`).
+1. `composer require whats360/whats360-order-alerts` (or place the module in `modules/custom`). The drupal.org package `drupal/whats360_order_alerts` is being repackaged and should not be used until 1.0.1 is published.
 2. Enable it: `drush en whats360_order_alerts`.
 3. Go to **Configuration → Web services → Whats360 Order Alerts**.
 4. Fill in the API base URL (default `https://whats360.live/api/v1`), the device ID, and the token, then save.
