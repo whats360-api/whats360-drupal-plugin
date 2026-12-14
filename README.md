@@ -14,7 +14,7 @@ No third-party relay, no shared sender: the message leaves from the number you a
 4. **Dynamic placeholders.** Seven supported names, plus the Whats360 family rules for empty values.
 5. **Sending outside the checkout.** A queue worker sends, so a slow API never blocks an order.
 6. **Message log.** Every attempt recorded with event, order, recipient, status and error, filterable, with a retention period.
-7. **Retries.** 60 s, 300 s, 900 s, with a configurable limit and no retry on an ordinary 4xx.
+7. **Retries.** 60 s, 300 s, 900 s, up to a configurable limit (3 by default, 1 to 5). Only a 429, or a request that certainly never left the site, is retried; an ordinary 4xx is permanent and a 5xx or a timeout is recorded as `unknown`.
 8. **Duplicate protection.** An atomic claim plus a fingerprint, so the same event never messages the same customer twice.
 9. **Test send.** One short text to one number, to prove the device and token before going live.
 10. **Manual send.** Text, image, video, audio or document to any number, rate limited to ten per hour per user.
@@ -38,10 +38,14 @@ Tested on Drupal 11.5.0 with Commerce 3.4.0 and PHP 8.4. PHP 8.3 and 8.4 are bot
 
 ## Install
 
+Until the drupal.org package is repackaged, install from Packagist or from the repository:
+
 ```bash
-composer require drupal/whats360_order_alerts
+composer require whats360/whats360-order-alerts
 drush en whats360_order_alerts
 ```
+
+The package on drupal.org (`drupal/whats360_order_alerts`, release 1.0.0) is being repackaged: its archive has the module files one directory too deep. Do not install that one until 1.0.1 is published. The GitHub tag `1.0.0` and the Packagist package above contain the same code, laid out correctly.
 
 Then:
 
@@ -154,7 +158,7 @@ Sandbox mode blocks every outgoing HTTP request to Whats360 and records what wou
 
 **Does it send during checkout?** No. Sending happens in a queue worker after the order is saved.
 
-**What happens if the API is down?** The row is retried with backoff, and if the answer stays unclear it is marked `unknown` rather than resent.
+**What happens if the API is down?** A 429 is retried with backoff. A 5xx or a timeout is marked `unknown` and is not resent automatically, because the request may have arrived.
 
 **Can I use it without the Key module?** Yes. The token then lives in configuration, so keep it out of exported YAML or use a settings override.
 
