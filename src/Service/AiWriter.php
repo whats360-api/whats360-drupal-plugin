@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Service;
+namespace Drupal\whats360_alerts\Service;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Drupal\Tests\whats360_order_alerts;
+namespace Drupal\Tests\whats360_alerts;
 
-use Drupal\whats360_order_alerts\Api\ApiResult;
-use Drupal\whats360_order_alerts\Api\SendResult;
-use Drupal\whats360_order_alerts\Api\Whats360ClientInterface;
+use Drupal\whats360_alerts\Api\ApiResult;
+use Drupal\whats360_alerts\Api\SendResult;
+use Drupal\whats360_alerts\Api\Whats360ClientInterface;
 
 /**
  * A client double that records the calls it received.

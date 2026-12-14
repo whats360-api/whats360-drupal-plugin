@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Event;
+namespace Drupal\whats360_alerts\Event;
 
 use Drupal\Component\EventDispatcher\Event;
 
@@ -17,7 +17,7 @@ class Whats360WebhookEvent extends Event {
   /**
    * The event name.
    */
-  public const EVENT_NAME = 'whats360_order_alerts.webhook';
+  public const EVENT_NAME = 'whats360_alerts.webhook';
 
   /**
    * Constructs the event.

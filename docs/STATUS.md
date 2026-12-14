@@ -79,7 +79,7 @@
 | سلاك دروبال | **محجوب** | `drupal.slack.com/signup` مقفول على نطاقات معيّنة؛ info@whats360.live مرفوض، والصفحة بتقول اطلب دعوة من مدير الـworkspace |
 | طلب تأكيد رسمي | **اتبعت** | فورم «Drupal.org support» على https://new.drupal.org/contact/drupal_org_support — رسالة قصيرة بلينك البروفايل والمستودع، والفورم رجّع للصفحة الرئيسية بعد الإرسال |
 
-الخطوة الجاية: أول ما الحساب يتأكد → إنشاء مشروع `whats360_order_alerts` → طلب Git access → أول commit + tag 1.0.0 → التقديم للمراجعة.
+الخطوة الجاية: أول ما الحساب يتأكد → إنشاء مشروع `whats360_alerts` → طلب Git access → أول commit + tag 1.0.0 → التقديم للمراجعة.
 
 ## التسويق (14 ديسمبر 2026)
 
@@ -89,8 +89,8 @@
 | dev.to | حساب + مقال منشور | https://dev.to/whats360api/whatsapp-order-alerts-for-drupal-commerce-queue-worker-atomic-claim-no-double-sends-4h4n |
 | Hashnode | حساب + مقال منشور | https://whats360.hashnode.dev/whatsapp-order-alerts-the-three-failures-that-matter-once-you-send-order-events-to-customers |
 | GitHub | الدليل العربي الكامل PDF (14 صفحة) | https://github.com/whats360-api/whats360-drupal-plugin/blob/main/docs/ar/whats360-order-alerts-ar.pdf |
-| drupal.org | صفحة المشروع | https://www.drupal.org/project/whats360_order_alerts |
-| drupal.org | إصدار 1.0.0 | https://www.drupal.org/project/whats360_order_alerts/releases/1.0.0 |
+| drupal.org | صفحة المشروع | https://www.drupal.org/project/whats360_alerts |
+| drupal.org | إصدار 1.0.0 | https://www.drupal.org/project/whats360_alerts/releases/1.0.0 |
 | Hashnode | مقال دروبال | https://whats360.hashnode.dev/whats360-order-alerts-whatsapp-order-messages-for-drupal-commerce |
 | drupal.org | طلب إضافة الفيد لـPlanet Drupal | https://www.drupal.org/project/content/issues/3646552 |
 

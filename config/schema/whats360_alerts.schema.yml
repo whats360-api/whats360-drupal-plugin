@@ -1,4 +1,4 @@
-whats360_order_alerts.settings:
+whats360_alerts.settings:
   type: config_object
   label: 'Whats360 Order Alerts settings'
   mapping:

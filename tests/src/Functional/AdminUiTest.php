@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Drupal\Tests\whats360_order_alerts\Functional;
+namespace Drupal\Tests\whats360_alerts\Functional;
 
 use Drupal\Tests\BrowserTestBase;
 
 /**
  * Tests the admin pages and the webhook over HTTP.
  *
- * @group whats360_order_alerts
+ * @group whats360_alerts
  */
 class AdminUiTest extends BrowserTestBase {
 
@@ -27,7 +27,7 @@ class AdminUiTest extends BrowserTestBase {
     'field',
     'commerce_order',
     'commerce_payment',
-    'whats360_order_alerts',
+    'whats360_alerts',
   ];
 
   /**
@@ -60,7 +60,7 @@ class AdminUiTest extends BrowserTestBase {
     ], 'Save configuration');
     $this->assertSession()->statusMessageContains('settings have been saved', 'status');
 
-    $config = $this->config('whats360_order_alerts.settings');
+    $config = $this->config('whats360_alerts.settings');
     $this->assertSame('testdevice', $config->get('instance_id'));
     $this->assertSame('dummy-token', $config->get('token'));
     $this->assertTrue((bool) $config->get('sandbox'));
@@ -79,7 +79,7 @@ class AdminUiTest extends BrowserTestBase {
    * Sandbox mode blocks the manual send and says so.
    */
   public function testManualSendBlockedInSandbox(): void {
-    $this->config('whats360_order_alerts.settings')
+    $this->config('whats360_alerts.settings')
       ->set('sandbox', TRUE)
       ->set('instance_id', 'testdevice')
       ->save();
@@ -98,7 +98,7 @@ class AdminUiTest extends BrowserTestBase {
    * The webhook refuses a request without the right secret.
    */
   public function testWebhookSecret(): void {
-    $this->config('whats360_order_alerts.settings')
+    $this->config('whats360_alerts.settings')
       ->set('webhook_enabled', TRUE)
       ->set('webhook_secret', 'the-secret')
       ->save();

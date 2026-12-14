@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Controller;
+namespace Drupal\whats360_alerts\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
-use Drupal\whats360_order_alerts\Api\Whats360ClientInterface;
-use Drupal\whats360_order_alerts\Service\Settings;
+use Drupal\whats360_alerts\Api\Whats360ClientInterface;
+use Drupal\whats360_alerts\Service\Settings;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -27,8 +27,8 @@ final class CampaignsController extends ControllerBase {
    */
   public static function create(ContainerInterface $container) {
     return new self(
-      $container->get('whats360_order_alerts.client'),
-      $container->get('whats360_order_alerts.settings'),
+      $container->get('whats360_alerts.client'),
+      $container->get('whats360_alerts.settings'),
     );
   }
 

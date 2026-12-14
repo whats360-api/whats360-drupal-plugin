@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Integration;
+namespace Drupal\whats360_alerts\Integration;
 
 /**
  * A store system the module can read orders from.

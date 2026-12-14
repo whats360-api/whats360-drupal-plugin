@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\EventSubscriber;
+namespace Drupal\whats360_alerts\EventSubscriber;
 
 use Drupal\commerce_shipping\Entity\ShipmentInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\state_machine\Event\WorkflowTransitionEvent;
-use Drupal\whats360_order_alerts\Integration\Commerce\CommerceOrderIntegration;
-use Drupal\whats360_order_alerts\Service\SendService;
-use Drupal\whats360_order_alerts\Service\Settings;
+use Drupal\whats360_alerts\Integration\Commerce\CommerceOrderIntegration;
+use Drupal\whats360_alerts\Service\SendService;
+use Drupal\whats360_alerts\Service\Settings;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**

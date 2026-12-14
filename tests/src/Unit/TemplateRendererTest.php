@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Drupal\Tests\whats360_order_alerts\Unit;
+namespace Drupal\Tests\whats360_alerts\Unit;
 
 use Drupal\Tests\UnitTestCase;
-use Drupal\whats360_order_alerts\Service\TemplateRenderer;
+use Drupal\whats360_alerts\Service\TemplateRenderer;
 
 /**
  * Tests the template rendering rules ported from the Whats360 plugins.
  *
- * @group whats360_order_alerts
- * @coversDefaultClass \Drupal\whats360_order_alerts\Service\TemplateRenderer
+ * @group whats360_alerts
+ * @coversDefaultClass \Drupal\whats360_alerts\Service\TemplateRenderer
  */
 class TemplateRendererTest extends UnitTestCase {
 

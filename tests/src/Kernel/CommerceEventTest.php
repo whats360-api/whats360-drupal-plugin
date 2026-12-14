@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Drupal\Tests\whats360_order_alerts\Kernel;
+namespace Drupal\Tests\whats360_alerts\Kernel;
 
 use Drupal\commerce_order\Entity\Order;
 use Drupal\commerce_order\Entity\OrderItem;
 use Drupal\commerce_price\Price;
 use Drupal\Tests\commerce_order\Kernel\OrderKernelTestBase;
-use Drupal\whats360_order_alerts\Api\SendResult;
-use Drupal\Tests\whats360_order_alerts\StubWhats360Client;
-use Drupal\whats360_order_alerts\Service\SendService;
+use Drupal\whats360_alerts\Api\SendResult;
+use Drupal\Tests\whats360_alerts\StubWhats360Client;
+use Drupal\whats360_alerts\Service\SendService;
 
 /**
  * Tests the order event to queued message flow against real Commerce.
  *
- * @group whats360_order_alerts
+ * @group whats360_alerts
  */
 class CommerceEventTest extends OrderKernelTestBase {
 
@@ -28,7 +28,7 @@ class CommerceEventTest extends OrderKernelTestBase {
    * {@inheritdoc}
    */
   protected static $modules = [
-    'whats360_order_alerts',
+    'whats360_alerts',
   ];
 
   /**
@@ -36,12 +36,12 @@ class CommerceEventTest extends OrderKernelTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
-    $this->installSchema('whats360_order_alerts', [
-      'whats360_order_alerts_log',
-      'whats360_order_alerts_claim',
+    $this->installSchema('whats360_alerts', [
+      'whats360_alerts_log',
+      'whats360_alerts_claim',
     ]);
-    $this->installConfig(['whats360_order_alerts']);
-    $this->config('whats360_order_alerts.settings')
+    $this->installConfig(['whats360_alerts']);
+    $this->config('whats360_alerts.settings')
       ->set('token', 'test-token')
       ->set('instance_id', 'device-1')
       ->set('recipients', '201030741766')
@@ -80,7 +80,7 @@ class CommerceEventTest extends OrderKernelTestBase {
     $order->getState()->applyTransitionById('place');
     $order->save();
 
-    $rows = $this->container->get('whats360_order_alerts.log_repository')->getEntries();
+    $rows = $this->container->get('whats360_alerts.log_repository')->getEntries();
     $this->assertCount(1, $rows);
     $this->assertSame('queued', $rows[0]['status']);
     $this->assertSame('order_placed', $rows[0]['event_key']);
@@ -116,7 +116,7 @@ class CommerceEventTest extends OrderKernelTestBase {
 
     $this->processQueue();
 
-    $rows = $this->container->get('whats360_order_alerts.log_repository')->getEntries();
+    $rows = $this->container->get('whats360_alerts.log_repository')->getEntries();
     $this->assertSame('sent', $rows[0]['status']);
     $this->assertSame('wamid.1', $rows[0]['provider_message_id']);
     $this->assertSame(200, (int) $rows[0]['http_code']);
@@ -132,7 +132,7 @@ class CommerceEventTest extends OrderKernelTestBase {
     $order->save();
     $this->processQueue();
 
-    $rows = $this->container->get('whats360_order_alerts.log_repository')->getEntries();
+    $rows = $this->container->get('whats360_alerts.log_repository')->getEntries();
     $this->assertSame('failed', $rows[0]['status']);
     $this->assertSame('permanent', $rows[0]['reason']);
     $this->assertSame(0, $this->container->get('queue')->get(SendService::QUEUE_NAME)->numberOfItems());
@@ -148,10 +148,10 @@ class CommerceEventTest extends OrderKernelTestBase {
     $order->save();
     $this->processQueue();
 
-    $rows = $this->container->get('whats360_order_alerts.log_repository')->getEntries();
+    $rows = $this->container->get('whats360_alerts.log_repository')->getEntries();
     $this->assertSame('unknown', $rows[0]['status']);
     $fingerprint = (string) $rows[0]['fingerprint'];
-    $this->assertNotSame('claimed', $this->container->get('whats360_order_alerts.log_repository')->claim($fingerprint));
+    $this->assertNotSame('claimed', $this->container->get('whats360_alerts.log_repository')->claim($fingerprint));
   }
 
   /**
@@ -159,13 +159,13 @@ class CommerceEventTest extends OrderKernelTestBase {
    */
   public function testSandboxNeverSends(): void {
     $this->useClient(NULL);
-    $this->config('whats360_order_alerts.settings')->set('sandbox', 1)->save();
+    $this->config('whats360_alerts.settings')->set('sandbox', 1)->save();
     $order = $this->createOrder();
     $order->getState()->applyTransitionById('place');
     $order->save();
     $this->processQueue();
 
-    $rows = $this->container->get('whats360_order_alerts.log_repository')->getEntries();
+    $rows = $this->container->get('whats360_alerts.log_repository')->getEntries();
     $this->assertSame('skipped', $rows[0]['status']);
     $this->assertSame('sandbox', $rows[0]['reason']);
     $this->assertFalse($this->client->called);
@@ -176,7 +176,7 @@ class CommerceEventTest extends OrderKernelTestBase {
    */
   protected function useClient(?SendResult $result): void {
     $this->client = new StubWhats360Client($result);
-    $this->container->set('whats360_order_alerts.client', $this->client);
+    $this->container->set('whats360_alerts.client', $this->client);
   }
 
   /**

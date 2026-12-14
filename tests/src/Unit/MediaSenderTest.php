@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Drupal\Tests\whats360_order_alerts\Unit;
+namespace Drupal\Tests\whats360_alerts\Unit;
 
 use Drupal\Tests\UnitTestCase;
-use Drupal\Tests\whats360_order_alerts\StubWhats360Client;
-use Drupal\whats360_order_alerts\Api\MediaUrlGuard;
-use Drupal\whats360_order_alerts\Api\SendResult;
-use Drupal\whats360_order_alerts\Service\MediaSender;
+use Drupal\Tests\whats360_alerts\StubWhats360Client;
+use Drupal\whats360_alerts\Api\MediaUrlGuard;
+use Drupal\whats360_alerts\Api\SendResult;
+use Drupal\whats360_alerts\Service\MediaSender;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
@@ -17,8 +17,8 @@ use GuzzleHttp\Psr7\Response;
 /**
  * Tests the media send path.
  *
- * @group whats360_order_alerts
- * @coversDefaultClass \Drupal\whats360_order_alerts\Service\MediaSender
+ * @group whats360_alerts
+ * @coversDefaultClass \Drupal\whats360_alerts\Service\MediaSender
  */
 class MediaSenderTest extends UnitTestCase {
 

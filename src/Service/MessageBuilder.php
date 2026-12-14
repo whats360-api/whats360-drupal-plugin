@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Service;
+namespace Drupal\whats360_alerts\Service;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
-use Drupal\whats360_order_alerts\Event\Whats360MessageEvent;
-use Drupal\whats360_order_alerts\Integration\OrderSnapshot;
+use Drupal\whats360_alerts\Event\Whats360MessageEvent;
+use Drupal\whats360_alerts\Integration\OrderSnapshot;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
@@ -64,7 +64,7 @@ class MessageBuilder {
     $this->eventDispatcher->dispatch($event, Whats360MessageEvent::EVENT_NAME);
     $message = $event->getMessage();
 
-    $this->moduleHandler->alter('whats360_order_alerts_message', $message, $order, $event_key);
+    $this->moduleHandler->alter('whats360_alerts_message', $message, $order, $event_key);
 
     return trim($message);
   }

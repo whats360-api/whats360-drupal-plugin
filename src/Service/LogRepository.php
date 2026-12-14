@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Service;
+namespace Drupal\whats360_alerts\Service;
 
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
@@ -21,12 +21,12 @@ class LogRepository {
   /**
    * The log table.
    */
-  public const LOG_TABLE = 'whats360_order_alerts_log';
+  public const LOG_TABLE = 'whats360_alerts_log';
 
   /**
    * The claim table.
    */
-  public const CLAIM_TABLE = 'whats360_order_alerts_claim';
+  public const CLAIM_TABLE = 'whats360_alerts_claim';
 
   /**
    * Seconds an in-flight claim may sit before it is treated as abandoned.

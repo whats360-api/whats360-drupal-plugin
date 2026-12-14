@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Api;
+namespace Drupal\whats360_alerts\Api;
 
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\GuzzleException;

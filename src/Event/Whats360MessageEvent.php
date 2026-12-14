@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Event;
+namespace Drupal\whats360_alerts\Event;
 
-use Drupal\whats360_order_alerts\Integration\OrderSnapshot;
+use Drupal\whats360_alerts\Integration\OrderSnapshot;
 use Drupal\Component\EventDispatcher\Event;
 
 /**
@@ -15,12 +15,12 @@ class Whats360MessageEvent extends Event {
   /**
    * The event name.
    */
-  public const EVENT_NAME = 'whats360_order_alerts.message';
+  public const EVENT_NAME = 'whats360_alerts.message';
 
   /**
    * Constructs the event.
    *
-   * @param \Drupal\whats360_order_alerts\Integration\OrderSnapshot $order
+   * @param \Drupal\whats360_alerts\Integration\OrderSnapshot $order
    *   The order the message is about.
    * @param string $eventKey
    *   The module event key, for example order_placed.

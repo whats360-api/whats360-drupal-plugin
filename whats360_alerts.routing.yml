@@ -1,88 +1,88 @@
-whats360_order_alerts.settings:
+whats360_alerts.settings:
   path: '/admin/config/services/whats360-order-alerts'
   defaults:
-    _form: '\Drupal\whats360_order_alerts\Form\SettingsForm'
+    _form: '\Drupal\whats360_alerts\Form\SettingsForm'
     _title: 'Whats360 Order Alerts'
   requirements:
     _permission: 'administer whats360 order alerts'
 
-whats360_order_alerts.templates:
+whats360_alerts.templates:
   path: '/admin/config/services/whats360-order-alerts/templates'
   defaults:
-    _form: '\Drupal\whats360_order_alerts\Form\TemplatesForm'
+    _form: '\Drupal\whats360_alerts\Form\TemplatesForm'
     _title: 'Whats360 message templates'
   requirements:
     _permission: 'administer whats360 order alerts'
 
-whats360_order_alerts.test_send:
+whats360_alerts.test_send:
   path: '/admin/config/services/whats360-order-alerts/test'
   defaults:
-    _form: '\Drupal\whats360_order_alerts\Form\TestSendForm'
+    _form: '\Drupal\whats360_alerts\Form\TestSendForm'
     _title: 'Send a Whats360 test message'
   requirements:
     _permission: 'send whats360 order alerts test'
 
-whats360_order_alerts.log:
+whats360_alerts.log:
   path: '/admin/reports/whats360-order-alerts'
   defaults:
-    _controller: '\Drupal\whats360_order_alerts\Controller\LogController::overview'
+    _controller: '\Drupal\whats360_alerts\Controller\LogController::overview'
     _title: 'Whats360 message log'
   requirements:
     _permission: 'view whats360 order alerts log'
 
-whats360_order_alerts.ai_settings:
+whats360_alerts.ai_settings:
   path: '/admin/config/services/whats360-order-alerts/ai'
   defaults:
-    _form: '\Drupal\whats360_order_alerts\Form\AiSettingsForm'
+    _form: '\Drupal\whats360_alerts\Form\AiSettingsForm'
     _title: 'Whats360 AI writer'
   requirements:
     _permission: 'administer whats360 order alerts'
 
-whats360_order_alerts.ai_draft:
+whats360_alerts.ai_draft:
   path: '/admin/config/services/whats360-order-alerts/ai-draft'
   defaults:
-    _controller: '\Drupal\whats360_order_alerts\Controller\AiDraftController::draft'
+    _controller: '\Drupal\whats360_alerts\Controller\AiDraftController::draft'
   methods: [POST]
   requirements:
     _permission: 'use whats360 order alerts ai writer'
     _csrf_token: 'TRUE'
 
-whats360_order_alerts.devices:
+whats360_alerts.devices:
   path: '/admin/config/services/whats360-order-alerts/devices'
   defaults:
-    _controller: '\Drupal\whats360_order_alerts\Controller\DevicesController::overview'
+    _controller: '\Drupal\whats360_alerts\Controller\DevicesController::overview'
     _title: 'Whats360 devices'
   requirements:
     _permission: 'administer whats360 order alerts'
 
-whats360_order_alerts.device_action:
+whats360_alerts.device_action:
   path: '/admin/config/services/whats360-order-alerts/devices/action'
   defaults:
-    _form: '\Drupal\whats360_order_alerts\Form\DeviceActionForm'
+    _form: '\Drupal\whats360_alerts\Form\DeviceActionForm'
     _title: 'Device action'
   requirements:
     _permission: 'administer whats360 order alerts'
 
-whats360_order_alerts.campaigns:
+whats360_alerts.campaigns:
   path: '/admin/config/services/whats360-order-alerts/campaigns'
   defaults:
-    _controller: '\Drupal\whats360_order_alerts\Controller\CampaignsController::overview'
+    _controller: '\Drupal\whats360_alerts\Controller\CampaignsController::overview'
     _title: 'Whats360 campaigns'
   requirements:
     _permission: 'administer whats360 order alerts'
 
-whats360_order_alerts.campaign_action:
+whats360_alerts.campaign_action:
   path: '/admin/config/services/whats360-order-alerts/campaigns/action'
   defaults:
-    _form: '\Drupal\whats360_order_alerts\Form\CampaignForm'
+    _form: '\Drupal\whats360_alerts\Form\CampaignForm'
     _title: 'Campaign action'
   requirements:
     _permission: 'administer whats360 order alerts'
 
-whats360_order_alerts.webhook:
+whats360_alerts.webhook:
   path: '/whats360/webhook'
   defaults:
-    _controller: '\Drupal\whats360_order_alerts\Controller\WebhookController::handle'
+    _controller: '\Drupal\whats360_alerts\Controller\WebhookController::handle'
   methods: [POST]
   requirements:
     # Public route on purpose: Whats360 calls it from outside, and the
@@ -90,18 +90,18 @@ whats360_order_alerts.webhook:
     # match the secret stored in the module settings.
     _access: 'TRUE'
 
-whats360_order_alerts.manual_send:
+whats360_alerts.manual_send:
   path: '/admin/config/services/whats360-order-alerts/send'
   defaults:
-    _form: '\Drupal\whats360_order_alerts\Form\ManualSendForm'
+    _form: '\Drupal\whats360_alerts\Form\ManualSendForm'
     _title: 'Send a Whats360 message'
   requirements:
     _permission: 'send whats360 order alerts test'
 
-whats360_order_alerts.reports:
+whats360_alerts.reports:
   path: '/admin/reports/whats360-order-alerts/reports'
   defaults:
-    _controller: '\Drupal\whats360_order_alerts\Controller\ReportsController::overview'
+    _controller: '\Drupal\whats360_alerts\Controller\ReportsController::overview'
     _title: 'Whats360 reports'
   requirements:
     _permission: 'view whats360 order alerts log'

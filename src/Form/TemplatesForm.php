@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Form;
+namespace Drupal\whats360_alerts\Form;
 
 use Drupal\Core\Access\CsrfTokenGenerator;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
-use Drupal\whats360_order_alerts\Service\Settings;
-use Drupal\whats360_order_alerts\Service\TemplateRenderer;
+use Drupal\whats360_alerts\Service\Settings;
+use Drupal\whats360_alerts\Service\TemplateRenderer;
 
 /**
  * Per-event switches, recipients, devices and templates.
@@ -57,7 +57,7 @@ class TemplatesForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function getFormId() {
-    return 'whats360_order_alerts_templates';
+    return 'whats360_alerts_templates';
   }
 
   /**
@@ -122,10 +122,10 @@ class TemplatesForm extends ConfigFormBase {
       }
     }
 
-    $form['#attached']['library'][] = 'whats360_order_alerts/admin';
+    $form['#attached']['library'][] = 'whats360_alerts/admin';
     $form['#attached']['drupalSettings']['whats360OrderAlerts'] = [
-      'aiUrl' => Url::fromRoute('whats360_order_alerts.ai_draft')->toString(),
-      'aiToken' => $this->csrfToken->get('whats360_order_alerts/ai_draft'),
+      'aiUrl' => Url::fromRoute('whats360_alerts.ai_draft')->toString(),
+      'aiToken' => $this->csrfToken->get('whats360_alerts/ai_draft'),
       'aiEnabled' => $this->config(Settings::CONFIG_NAME)->get('ai.enabled') ? TRUE : FALSE,
     ];
 

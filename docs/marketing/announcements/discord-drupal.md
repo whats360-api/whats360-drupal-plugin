@@ -13,6 +13,6 @@
 
 الكود: https://github.com/whats360-api/whats360-drupal-plugin
 Packagist: https://packagist.org/packages/whats360/whats360-order-alerts
-صفحة المشروع على دروبال: https://www.drupal.org/project/whats360_order_alerts
+صفحة المشروع على دروبال: https://www.drupal.org/project/whats360_alerts
 
 لو حد بيشتغل على Commerce وعايز يراجع تصميم الطابور، أنا حابب أسمع رأيه.

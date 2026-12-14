@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Controller;
+namespace Drupal\whats360_alerts\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Link;
 use Drupal\Core\Url;
-use Drupal\whats360_order_alerts\Service\LogRepository;
+use Drupal\whats360_alerts\Service\LogRepository;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -35,7 +35,7 @@ final class LogController extends ControllerBase {
    */
   public static function create(ContainerInterface $container) {
     return new self(
-      $container->get('whats360_order_alerts.log_repository'),
+      $container->get('whats360_alerts.log_repository'),
       $container->get('date.formatter'),
     );
   }
@@ -131,7 +131,7 @@ final class LogController extends ControllerBase {
     $links = [];
     foreach ($statuses as $key => $label) {
       $query = array_filter(['status' => $key, 'event' => $event_key, 'order' => $order_id]);
-      $links[] = Link::fromTextAndUrl($label, Url::fromRoute('whats360_order_alerts.log', [], ['query' => $query]))->toString();
+      $links[] = Link::fromTextAndUrl($label, Url::fromRoute('whats360_alerts.log', [], ['query' => $query]))->toString();
     }
     return [
       '#markup' => '<p>' . implode(' · ', $links) . '</p>',

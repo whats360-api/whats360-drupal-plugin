@@ -1,6 +1,6 @@
 # Whats360 Order Alerts — test report
 
-Date: 14 December 2026 · Module: whats360_order_alerts 1.0.0-dev · Drupal 11.5.0 · Commerce 3.4.0 · PHP 8.4.23 · SQLite
+Date: 14 December 2026 · Module: whats360_alerts 1.0.0-dev · Drupal 11.5.0 · Commerce 3.4.0 · PHP 8.4.23 · SQLite
 
 Two layers: the automated suite (CI green), and a manual pass over the real pages of a running site.
 

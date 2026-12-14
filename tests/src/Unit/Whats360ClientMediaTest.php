@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Drupal\Tests\whats360_order_alerts\Unit;
+namespace Drupal\Tests\whats360_alerts\Unit;
 
 use Drupal\Tests\UnitTestCase;
-use Drupal\whats360_order_alerts\Api\Whats360Client;
-use Drupal\whats360_order_alerts\Service\Redactor;
-use Drupal\whats360_order_alerts\Service\Settings;
+use Drupal\whats360_alerts\Api\Whats360Client;
+use Drupal\whats360_alerts\Service\Redactor;
+use Drupal\whats360_alerts\Service\Settings;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
@@ -18,8 +18,8 @@ use Psr\Log\NullLogger;
 /**
  * Tests the media endpoints against a fake HTTP handler.
  *
- * @group whats360_order_alerts
- * @coversDefaultClass \Drupal\whats360_order_alerts\Api\Whats360Client
+ * @group whats360_alerts
+ * @coversDefaultClass \Drupal\whats360_alerts\Api\Whats360Client
  */
 class Whats360ClientMediaTest extends UnitTestCase {
 

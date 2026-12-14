@@ -20,12 +20,12 @@
   },
   "autoload": {
     "psr-4": {
-      "Drupal\\whats360_order_alerts\\": "src/"
+      "Drupal\\whats360_alerts\\": "src/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Drupal\\Tests\\whats360_order_alerts\\": "tests/src/"
+      "Drupal\\Tests\\whats360_alerts\\": "tests/src/"
     }
   },
   "scripts": {

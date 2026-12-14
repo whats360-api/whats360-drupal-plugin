@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Drupal\Tests\whats360_order_alerts\Kernel;
+namespace Drupal\Tests\whats360_alerts\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
 
 /**
  * Checks that the module installs, declares its schema and uninstalls.
  *
- * @group whats360_order_alerts
+ * @group whats360_alerts
  */
 class ModuleInstallTest extends KernelTestBase {
 
@@ -30,7 +30,7 @@ class ModuleInstallTest extends KernelTestBase {
     'commerce_price',
     'commerce_store',
     'commerce_payment',
-    'whats360_order_alerts',
+    'whats360_alerts',
   ];
 
   /**
@@ -41,11 +41,11 @@ class ModuleInstallTest extends KernelTestBase {
     $this->installEntitySchema('commerce_order');
     $this->installEntitySchema('commerce_order_item');
     $this->installEntitySchema('commerce_payment');
-    $this->installSchema('whats360_order_alerts', [
-      'whats360_order_alerts_log',
-      'whats360_order_alerts_claim',
+    $this->installSchema('whats360_alerts', [
+      'whats360_alerts_log',
+      'whats360_alerts_claim',
     ]);
-    $this->installConfig(['whats360_order_alerts']);
+    $this->installConfig(['whats360_alerts']);
   }
 
   /**
@@ -53,16 +53,16 @@ class ModuleInstallTest extends KernelTestBase {
    */
   public function testInstall(): void {
     $schema = $this->container->get('database')->schema();
-    $this->assertTrue($schema->tableExists('whats360_order_alerts_log'));
-    $this->assertTrue($schema->tableExists('whats360_order_alerts_claim'));
+    $this->assertTrue($schema->tableExists('whats360_alerts_log'));
+    $this->assertTrue($schema->tableExists('whats360_alerts_claim'));
 
-    $config = $this->config('whats360_order_alerts.settings');
+    $config = $this->config('whats360_alerts.settings');
     $this->assertSame('https://whats360.live/api/v1', $config->get('api_base_url'));
     $this->assertSame(3, $config->get('retries'));
     $this->assertTrue((bool) $config->get('events')['order_placed']['enabled']);
 
     $typed = \Drupal::service('config.typed');
-    $schema_object = $typed->get('whats360_order_alerts.settings');
+    $schema_object = $typed->get('whats360_alerts.settings');
     $this->assertNotNull($schema_object);
     $this->assertNotSame('undefined', $schema_object->getDataDefinition()->getDataType());
   }

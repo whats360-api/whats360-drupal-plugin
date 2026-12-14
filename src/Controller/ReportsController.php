@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Controller;
+namespace Drupal\whats360_alerts\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
-use Drupal\whats360_order_alerts\Service\LogRepository;
+use Drupal\whats360_alerts\Service\LogRepository;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -24,7 +24,7 @@ final class ReportsController extends ControllerBase {
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container) {
-    return new self($container->get('whats360_order_alerts.log_repository'));
+    return new self($container->get('whats360_alerts.log_repository'));
   }
 
   /**

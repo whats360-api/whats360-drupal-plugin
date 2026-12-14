@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Drupal\Tests\whats360_order_alerts\Kernel;
+namespace Drupal\Tests\whats360_alerts\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
-use Drupal\whats360_order_alerts\Event\Whats360WebhookEvent;
+use Drupal\whats360_alerts\Event\Whats360WebhookEvent;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Tests the incoming webhook.
  *
- * @group whats360_order_alerts
+ * @group whats360_alerts
  */
 class WebhookTest extends KernelTestBase {
 
   /**
    * {@inheritdoc}
    */
-  protected static $modules = ['system', 'user', 'whats360_order_alerts'];
+  protected static $modules = ['system', 'user', 'whats360_alerts'];
 
   /**
    * Captured events.
@@ -30,7 +30,7 @@ class WebhookTest extends KernelTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
-    $this->installConfig(['whats360_order_alerts']);
+    $this->installConfig(['whats360_alerts']);
     $this->container->get('event_dispatcher')->addListener(
       Whats360WebhookEvent::EVENT_NAME,
       function (Whats360WebhookEvent $event) {
@@ -47,7 +47,7 @@ class WebhookTest extends KernelTestBase {
     foreach ($headers as $name => $value) {
       $request->headers->set($name, $value);
     }
-    $controller = $this->container->get('whats360_order_alerts.webhook_controller');
+    $controller = $this->container->get('whats360_alerts.webhook_controller');
     $response = $controller->handle($request);
     return [$response->getStatusCode(), json_decode((string) $response->getContent(), TRUE)];
   }
@@ -65,7 +65,7 @@ class WebhookTest extends KernelTestBase {
    * A wrong secret is refused.
    */
   public function testWrongSecret(): void {
-    $this->config('whats360_order_alerts.settings')
+    $this->config('whats360_alerts.settings')
       ->set('webhook_enabled', 1)
       ->set('webhook_secret', 'top-secret')
       ->save();
@@ -78,7 +78,7 @@ class WebhookTest extends KernelTestBase {
    * A correct secret with a known type dispatches the event.
    */
   public function testAccepted(): void {
-    $this->config('whats360_order_alerts.settings')
+    $this->config('whats360_alerts.settings')
       ->set('webhook_enabled', 1)
       ->set('webhook_secret', 'top-secret')
       ->save();
@@ -92,7 +92,7 @@ class WebhookTest extends KernelTestBase {
    * An unknown type is accepted but ignored.
    */
   public function testUnknownTypeIgnored(): void {
-    $this->config('whats360_order_alerts.settings')
+    $this->config('whats360_alerts.settings')
       ->set('webhook_enabled', 1)
       ->set('webhook_secret', 'top-secret')
       ->save();
@@ -106,7 +106,7 @@ class WebhookTest extends KernelTestBase {
    * Bad JSON is refused.
    */
   public function testBadJson(): void {
-    $this->config('whats360_order_alerts.settings')
+    $this->config('whats360_alerts.settings')
       ->set('webhook_enabled', 1)
       ->set('webhook_secret', 'top-secret')
       ->save();

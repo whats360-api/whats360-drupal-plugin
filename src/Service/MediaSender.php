@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Service;
+namespace Drupal\whats360_alerts\Service;
 
-use Drupal\whats360_order_alerts\Api\MediaUrlGuard;
-use Drupal\whats360_order_alerts\Api\SendResult;
-use Drupal\whats360_order_alerts\Api\Whats360ClientInterface;
+use Drupal\whats360_alerts\Api\MediaUrlGuard;
+use Drupal\whats360_alerts\Api\SendResult;
+use Drupal\whats360_alerts\Api\Whats360ClientInterface;
 
 /**
  * Sends one media message after checking the URL.

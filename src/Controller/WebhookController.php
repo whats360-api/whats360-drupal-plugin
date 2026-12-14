@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Controller;
+namespace Drupal\whats360_alerts\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
-use Drupal\whats360_order_alerts\Event\Whats360WebhookEvent;
-use Drupal\whats360_order_alerts\Service\Redactor;
-use Drupal\whats360_order_alerts\Service\Settings;
+use Drupal\whats360_alerts\Event\Whats360WebhookEvent;
+use Drupal\whats360_alerts\Service\Redactor;
+use Drupal\whats360_alerts\Service\Settings;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -45,10 +45,10 @@ final class WebhookController extends ControllerBase {
    */
   public static function create(ContainerInterface $container) {
     return new self(
-      $container->get('whats360_order_alerts.settings'),
+      $container->get('whats360_alerts.settings'),
       $container->get('event_dispatcher'),
-      $container->get('whats360_order_alerts.redactor'),
-      $container->get('logger.channel.whats360_order_alerts'),
+      $container->get('whats360_alerts.redactor'),
+      $container->get('logger.channel.whats360_alerts'),
     );
   }
 

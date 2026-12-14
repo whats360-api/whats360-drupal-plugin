@@ -33,7 +33,7 @@ Every Drupal Commerce store already sends email. Almost nobody reads it. In mark
 
 ```bash
 composer require whats360/whats360-order-alerts
-drush en whats360_order_alerts
+drush en whats360_alerts
 ```
 
 Then open **Configuration → Web services → Whats360 Order Alerts**, paste your API token and device ID from the Whats360 developer page, choose where the token lives (configuration or the Key module), and switch on the events you want.

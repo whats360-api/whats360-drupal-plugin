@@ -42,10 +42,10 @@ Until the drupal.org package is repackaged, install from Packagist or from the r
 
 ```bash
 composer require whats360/whats360-order-alerts
-drush en whats360_order_alerts
+drush en whats360_alerts
 ```
 
-The package on drupal.org (`drupal/whats360_order_alerts`, release 1.0.0) is being repackaged: its archive has the module files one directory too deep. Do not install that one until 1.0.1 is published. The GitHub tag `1.0.0` and the Packagist package above contain the same code, laid out correctly.
+The package on drupal.org (`drupal/whats360_alerts`, release 1.0.0) is being repackaged: its archive has the module files one directory too deep. Do not install that one until 1.0.1 is published. The GitHub tag `1.0.0` and the Packagist package above contain the same code, laid out correctly.
 
 Then:
 

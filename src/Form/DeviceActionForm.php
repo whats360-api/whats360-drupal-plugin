@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Form;
+namespace Drupal\whats360_alerts\Form;
 
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\whats360_order_alerts\Api\Whats360ClientInterface;
-use Drupal\whats360_order_alerts\Service\Settings;
+use Drupal\whats360_alerts\Api\Whats360ClientInterface;
+use Drupal\whats360_alerts\Service\Settings;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -33,8 +33,8 @@ final class DeviceActionForm extends FormBase {
    */
   public static function create(ContainerInterface $container) {
     return new self(
-      $container->get('whats360_order_alerts.client'),
-      $container->get('whats360_order_alerts.settings'),
+      $container->get('whats360_alerts.client'),
+      $container->get('whats360_alerts.settings'),
     );
   }
 
@@ -42,7 +42,7 @@ final class DeviceActionForm extends FormBase {
    * {@inheritdoc}
    */
   public function getFormId() {
-    return 'whats360_order_alerts_device_action';
+    return 'whats360_alerts_device_action';
   }
 
   /**

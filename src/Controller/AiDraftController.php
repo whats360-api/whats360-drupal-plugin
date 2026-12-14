@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Controller;
+namespace Drupal\whats360_alerts\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Flood\FloodInterface;
-use Drupal\whats360_order_alerts\Service\AiWriter;
-use Drupal\whats360_order_alerts\Service\Settings;
+use Drupal\whats360_alerts\Service\AiWriter;
+use Drupal\whats360_alerts\Service\Settings;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -36,8 +36,8 @@ final class AiDraftController extends ControllerBase {
    */
   public static function create(ContainerInterface $container) {
     return new self(
-      $container->get('whats360_order_alerts.ai_writer'),
-      $container->get('whats360_order_alerts.settings'),
+      $container->get('whats360_alerts.ai_writer'),
+      $container->get('whats360_alerts.settings'),
       $container->get('flood'),
     );
   }
@@ -49,10 +49,10 @@ final class AiDraftController extends ControllerBase {
     if (!$this->writer->isAvailable()) {
       return new JsonResponse(['ok' => FALSE, 'error' => 'not_configured'], 200);
     }
-    if (!$this->flood->isAllowed('whats360_order_alerts_ai', self::FLOOD_LIMIT, 3600)) {
+    if (!$this->flood->isAllowed('whats360_alerts_ai', self::FLOOD_LIMIT, 3600)) {
       return new JsonResponse(['ok' => FALSE, 'error' => 'too_many'], 200);
     }
-    $this->flood->register('whats360_order_alerts_ai', 3600);
+    $this->flood->register('whats360_alerts_ai', 3600);
 
     $event_key = (string) $request->request->get('event', '');
     if (!in_array($event_key, Settings::EVENT_KEYS, TRUE)) {

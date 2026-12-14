@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Integration\Commerce;
+namespace Drupal\whats360_alerts\Integration\Commerce;
 
 use Drupal\commerce_order\Entity\OrderInterface;
 use Drupal\profile\Entity\ProfileInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
-use Drupal\whats360_order_alerts\Integration\OrderIntegrationInterface;
-use Drupal\whats360_order_alerts\Integration\OrderSnapshot;
-use Drupal\whats360_order_alerts\Service\Settings;
+use Drupal\whats360_alerts\Integration\OrderIntegrationInterface;
+use Drupal\whats360_alerts\Integration\OrderSnapshot;
+use Drupal\whats360_alerts\Service\Settings;
 
 /**
  * Reads Drupal Commerce orders.

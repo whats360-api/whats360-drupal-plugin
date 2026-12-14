@@ -12,11 +12,11 @@ use Drupal\Core\Routing\RouteMatchInterface;
 /**
  * Implements hook_help().
  */
-function whats360_order_alerts_help($route_name, RouteMatchInterface $route_match) {
+function whats360_alerts_help($route_name, RouteMatchInterface $route_match) {
   $base = 'https://github.com/whats360-api/whats360-drupal-plugin/blob/main/docs';
 
   switch ($route_name) {
-    case 'help.page.whats360_order_alerts':
+    case 'help.page.whats360_alerts':
       $base_url = '/admin/config/services/whats360-order-alerts';
       $items = [
         t('<a href=":url">Connection</a>: the API base URL, the device ID, the token, the language and the default recipients.', [':url' => $base_url]),
@@ -49,13 +49,13 @@ function whats360_order_alerts_help($route_name, RouteMatchInterface $route_matc
           ]) . '</p>',
       ];
 
-    case 'whats360_order_alerts.settings':
+    case 'whats360_alerts.settings':
       return '<p>' . t('The API token is stored in configuration unless you select the Key module. Configuration is exported with your site configuration, so a token stored here ends up in exported YAML files.') . '</p>';
 
-    case 'whats360_order_alerts.templates':
+    case 'whats360_alerts.templates':
       return '<p>' . t('Use {customer_name}, {order_number}, {order_total}, {order_status}, {site_name}, {order_url} and {tracking_link}. A line that ends up empty is dropped, and a "Label: {placeholder}" line is dropped whole when the placeholder has no value.') . '</p>';
 
-    case 'whats360_order_alerts.webhook':
+    case 'whats360_alerts.webhook':
       return '<p>' . t('Send the same secret in the X-Webhook-Secret header. A wrong secret gets a 403 and the refusal is logged.') . '</p>';
   }
 }
@@ -63,9 +63,9 @@ function whats360_order_alerts_help($route_name, RouteMatchInterface $route_matc
 /**
  * Implements hook_cron().
  */
-function whats360_order_alerts_cron(): void {
-  /** @var \Drupal\whats360_order_alerts\Service\LogRepository $log */
-  $log = \Drupal::service('whats360_order_alerts.log_repository');
+function whats360_alerts_cron(): void {
+  /** @var \Drupal\whats360_alerts\Service\LogRepository $log */
+  $log = \Drupal::service('whats360_alerts.log_repository');
   $log->pruneOldEntries();
   $log->releaseStaleClaims();
   $log->pruneClaims();

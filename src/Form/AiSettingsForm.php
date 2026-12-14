@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Form;
+namespace Drupal\whats360_alerts\Form;
 
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\whats360_order_alerts\Service\Settings;
+use Drupal\whats360_alerts\Service\Settings;
 
 /**
  * The AI writer settings.
@@ -17,7 +17,7 @@ class AiSettingsForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function getFormId() {
-    return 'whats360_order_alerts_ai_settings';
+    return 'whats360_alerts_ai_settings';
   }
 
   /**

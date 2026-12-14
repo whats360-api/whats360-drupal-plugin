@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Service;
+namespace Drupal\whats360_alerts\Service;
 
 use Drupal\Core\Queue\QueueFactory;
-use Drupal\whats360_order_alerts\Integration\OrderSnapshot;
+use Drupal\whats360_alerts\Integration\OrderSnapshot;
 
 /**
  * Decides whether an order event becomes a message, and queues the work.
@@ -21,7 +21,7 @@ class SendService {
   /**
    * The queue name.
    */
-  public const QUEUE_NAME = 'whats360_order_alerts_send';
+  public const QUEUE_NAME = 'whats360_alerts_send';
 
   /**
    * Constructs the service.
@@ -38,7 +38,7 @@ class SendService {
   /**
    * Handles one order event.
    *
-   * @param \Drupal\whats360_order_alerts\Integration\OrderSnapshot $order
+   * @param \Drupal\whats360_alerts\Integration\OrderSnapshot $order
    *   The order, as the integration saw it.
    * @param string $event_key
    *   The module event key.

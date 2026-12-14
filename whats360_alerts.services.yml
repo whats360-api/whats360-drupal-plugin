@@ -1,0 +1,73 @@
+services:
+  logger.channel.whats360_alerts:
+    parent: logger.channel_base
+    arguments: ['whats360_alerts']
+
+  whats360_alerts.commerce_integration:
+    class: Drupal\whats360_alerts\Integration\Commerce\CommerceOrderIntegration
+    arguments: ['@module_handler', '@whats360_alerts.settings']
+
+  whats360_alerts.settings:
+    class: Drupal\whats360_alerts\Service\Settings
+    arguments: ['@config.factory', '@module_handler', '@?key.repository']
+
+  whats360_alerts.redactor:
+    class: Drupal\whats360_alerts\Service\Redactor
+    arguments: ['@whats360_alerts.settings']
+
+  whats360_alerts.client:
+    class: Drupal\whats360_alerts\Api\Whats360Client
+    arguments: ['@http_client', '@logger.channel.whats360_alerts', '@whats360_alerts.settings', '@whats360_alerts.redactor']
+
+  whats360_alerts.ai_writer:
+    class: Drupal\whats360_alerts\Service\AiWriter
+    arguments: ['@http_client', '@config.factory', '@module_handler', '@whats360_alerts.settings', '@?key.repository']
+
+  whats360_alerts.webhook_controller:
+    class: Drupal\whats360_alerts\Controller\WebhookController
+    arguments: ['@whats360_alerts.settings', '@event_dispatcher', '@whats360_alerts.redactor', '@logger.channel.whats360_alerts']
+
+  whats360_alerts.media_url_guard:
+    class: Drupal\whats360_alerts\Api\MediaUrlGuard
+    arguments: ['@http_client']
+
+  whats360_alerts.media_sender:
+    class: Drupal\whats360_alerts\Service\MediaSender
+    arguments: ['@whats360_alerts.client', '@whats360_alerts.media_url_guard']
+
+  whats360_alerts.template_renderer:
+    class: Drupal\whats360_alerts\Service\TemplateRenderer
+
+  whats360_alerts.message_builder:
+    class: Drupal\whats360_alerts\Service\MessageBuilder
+    arguments: ['@config.factory', '@module_handler', '@whats360_alerts.template_renderer', '@whats360_alerts.settings', '@event_dispatcher']
+
+  whats360_alerts.recipient_resolver:
+    class: Drupal\whats360_alerts\Service\RecipientResolver
+    arguments: ['@whats360_alerts.settings']
+
+  whats360_alerts.log_repository:
+    class: Drupal\whats360_alerts\Service\LogRepository
+    arguments: ['@database', '@datetime.time', '@config.factory']
+
+  whats360_alerts.send_service:
+    class: Drupal\whats360_alerts\Service\SendService
+    arguments: ['@whats360_alerts.settings', '@whats360_alerts.log_repository', '@whats360_alerts.recipient_resolver', '@whats360_alerts.message_builder', '@whats360_alerts.template_renderer', '@queue']
+
+  whats360_alerts.order_subscriber:
+    class: Drupal\whats360_alerts\EventSubscriber\CommerceOrderSubscriber
+    arguments: ['@whats360_alerts.send_service', '@whats360_alerts.settings', '@logger.channel.whats360_alerts', '@whats360_alerts.commerce_integration']
+    tags:
+      - { name: event_subscriber }
+
+  whats360_alerts.payment_subscriber:
+    class: Drupal\whats360_alerts\EventSubscriber\PaymentSubscriber
+    arguments: ['@whats360_alerts.send_service', '@whats360_alerts.settings', '@logger.channel.whats360_alerts', '@whats360_alerts.commerce_integration']
+    tags:
+      - { name: event_subscriber }
+
+  whats360_alerts.shipment_subscriber:
+    class: Drupal\whats360_alerts\EventSubscriber\ShipmentSubscriber
+    arguments: ['@whats360_alerts.send_service', '@whats360_alerts.settings', '@entity_type.manager', '@whats360_alerts.commerce_integration']
+    tags:
+      - { name: event_subscriber }

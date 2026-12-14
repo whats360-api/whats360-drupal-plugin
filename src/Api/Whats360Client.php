@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Api;
+namespace Drupal\whats360_alerts\Api;
 
-use Drupal\whats360_order_alerts\Service\Redactor;
-use Drupal\whats360_order_alerts\Service\Settings;
+use Drupal\whats360_alerts\Service\Redactor;
+use Drupal\whats360_alerts\Service\Settings;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\GuzzleException;
@@ -323,7 +323,7 @@ class Whats360Client implements Whats360ClientInterface {
   /**
    * Performs one GET request.
    *
-   * @return \Drupal\whats360_order_alerts\Api\SendResult|\Drupal\whats360_order_alerts\Api\ApiResult
+   * @return \Drupal\whats360_alerts\Api\SendResult|\Drupal\whats360_alerts\Api\ApiResult
    *   A SendResult for a send endpoint, an ApiResult for a device endpoint.
    */
   protected function call(string $path, array $params, array $options = [], string $method = 'GET', ?array $body = NULL) {

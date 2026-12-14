@@ -1,0 +1,39 @@
+whats360_alerts.settings_tab:
+  title: 'Connection'
+  route_name: whats360_alerts.settings
+  base_route: whats360_alerts.settings
+
+whats360_alerts.templates_tab:
+  title: 'Events and templates'
+  route_name: whats360_alerts.templates
+  base_route: whats360_alerts.settings
+
+whats360_alerts.test_tab:
+  title: 'Test send'
+  route_name: whats360_alerts.test_send
+  base_route: whats360_alerts.settings
+
+whats360_alerts.ai_tab:
+  title: 'AI writer'
+  route_name: whats360_alerts.ai_settings
+  base_route: whats360_alerts.settings
+
+whats360_alerts.devices_tab:
+  title: 'Devices'
+  route_name: whats360_alerts.devices
+  base_route: whats360_alerts.settings
+
+whats360_alerts.campaigns_tab:
+  title: 'Campaigns'
+  route_name: whats360_alerts.campaigns
+  base_route: whats360_alerts.settings
+
+whats360_alerts.manual_send_tab:
+  title: 'Manual send'
+  route_name: whats360_alerts.manual_send
+  base_route: whats360_alerts.settings
+
+whats360_alerts.reports_tab:
+  title: 'Reports'
+  route_name: whats360_alerts.reports
+  base_route: whats360_alerts.log

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Form;
+namespace Drupal\whats360_alerts\Form;
 
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\whats360_order_alerts\Service\Settings;
+use Drupal\whats360_alerts\Service\Settings;
 
 /**
  * The connection settings of Whats360 Order Alerts.
@@ -27,7 +27,7 @@ class SettingsForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function getFormId() {
-    return 'whats360_order_alerts_settings';
+    return 'whats360_alerts_settings';
   }
 
   /**

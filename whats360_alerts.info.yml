@@ -4,7 +4,7 @@ description: 'Sends a WhatsApp message from your own Whats360 account when a Dru
 package: Commerce
 core_version_requirement: ^11.5
 php: '>=8.3'
-configure: whats360_order_alerts.settings
+configure: whats360_alerts.settings
 dependencies:
   - drupal:commerce_order
   - drupal:commerce_payment

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Form;
+namespace Drupal\whats360_alerts\Form;
 
 use Drupal\Core\Flood\FloodInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\whats360_order_alerts\Api\SendResult;
-use Drupal\whats360_order_alerts\Api\Whats360ClientInterface;
-use Drupal\whats360_order_alerts\Service\MediaSender;
-use Drupal\whats360_order_alerts\Service\RecipientResolver;
-use Drupal\whats360_order_alerts\Service\Settings;
+use Drupal\whats360_alerts\Api\SendResult;
+use Drupal\whats360_alerts\Api\Whats360ClientInterface;
+use Drupal\whats360_alerts\Service\MediaSender;
+use Drupal\whats360_alerts\Service\RecipientResolver;
+use Drupal\whats360_alerts\Service\Settings;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -40,10 +40,10 @@ final class ManualSendForm extends FormBase {
    */
   public static function create(ContainerInterface $container) {
     return new self(
-      $container->get('whats360_order_alerts.settings'),
-      $container->get('whats360_order_alerts.recipient_resolver'),
-      $container->get('whats360_order_alerts.client'),
-      $container->get('whats360_order_alerts.media_sender'),
+      $container->get('whats360_alerts.settings'),
+      $container->get('whats360_alerts.recipient_resolver'),
+      $container->get('whats360_alerts.client'),
+      $container->get('whats360_alerts.media_sender'),
       $container->get('flood'),
     );
   }
@@ -52,7 +52,7 @@ final class ManualSendForm extends FormBase {
    * {@inheritdoc}
    */
   public function getFormId() {
-    return 'whats360_order_alerts_manual_send';
+    return 'whats360_alerts_manual_send';
   }
 
   /**
@@ -130,11 +130,11 @@ final class ManualSendForm extends FormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
-    if (!$this->flood->isAllowed('whats360_order_alerts_manual', self::FLOOD_LIMIT, 3600)) {
+    if (!$this->flood->isAllowed('whats360_alerts_manual', self::FLOOD_LIMIT, 3600)) {
       $this->messenger()->addError($this->t('Too many messages. Try again in an hour.'));
       return;
     }
-    $this->flood->register('whats360_order_alerts_manual', 3600);
+    $this->flood->register('whats360_alerts_manual', 3600);
 
     $type = (string) $form_state->getValue('type');
     $raw = trim((string) $form_state->getValue('recipient'));

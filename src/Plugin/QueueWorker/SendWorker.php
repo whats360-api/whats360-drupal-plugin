@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\whats360_order_alerts\Plugin\QueueWorker;
+namespace Drupal\whats360_alerts\Plugin\QueueWorker;
 
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
@@ -10,11 +10,11 @@ use Drupal\Core\Queue\Attribute\QueueWorker;
 use Drupal\Core\Queue\QueueFactory;
 use Drupal\Core\Queue\QueueWorkerBase;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
-use Drupal\whats360_order_alerts\Api\SendResult;
-use Drupal\whats360_order_alerts\Api\Whats360ClientInterface;
-use Drupal\whats360_order_alerts\Service\LogRepository;
-use Drupal\whats360_order_alerts\Service\SendService;
-use Drupal\whats360_order_alerts\Service\Settings;
+use Drupal\whats360_alerts\Api\SendResult;
+use Drupal\whats360_alerts\Api\Whats360ClientInterface;
+use Drupal\whats360_alerts\Service\LogRepository;
+use Drupal\whats360_alerts\Service\SendService;
+use Drupal\whats360_alerts\Service\Settings;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -22,7 +22,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * Sends one queued Whats360 message.
  */
 #[QueueWorker(
-  id: 'whats360_order_alerts_send',
+  id: 'whats360_alerts_send',
   title: new TranslatableMarkup('Whats360 order alert sender'),
   cron: ['time' => 60],
 )]
@@ -63,12 +63,12 @@ final class SendWorker extends QueueWorkerBase implements ContainerFactoryPlugin
       $configuration,
       $plugin_id,
       $plugin_definition,
-      $container->get('whats360_order_alerts.settings'),
-      $container->get('whats360_order_alerts.client'),
-      $container->get('whats360_order_alerts.log_repository'),
+      $container->get('whats360_alerts.settings'),
+      $container->get('whats360_alerts.client'),
+      $container->get('whats360_alerts.log_repository'),
       $container->get('queue'),
       $container->get('datetime.time'),
-      $container->get('logger.channel.whats360_order_alerts'),
+      $container->get('logger.channel.whats360_alerts'),
     );
   }
 
