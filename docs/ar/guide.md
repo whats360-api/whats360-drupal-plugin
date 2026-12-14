@@ -14,7 +14,7 @@
 
 ## التنصيب
 
-1. `composer require drupal/whats360_order_alerts` (أو حط الموديول في `modules/custom`).
+1. `composer require whats360/whats360-order-alerts` (أو حط الموديول في `modules/custom`). باكدج دروبال `drupal/whats360_order_alerts` بيتعاد تعبئته حاليًا ومتحاولش تستخدمه لحد ما 1.0.1 تطلع.
 2. فعّله: `drush en whats360_order_alerts`.
 3. روح **الإعدادات ← خدمات الويب ← Whats360 Order Alerts**.
 4. اكتب عنوان الـAPI (الافتراضي `https://whats360.live/api/v1`) ومعرّف الجهاز والتوكن، واحفظ.
