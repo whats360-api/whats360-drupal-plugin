@@ -99,7 +99,7 @@ class Whats360ClientDevicesTest extends UnitTestCase {
    * The instance list is returned as data.
    */
   public function testListInstancesData(): void {
-    $client = $this->client('{"count":1,"instances":[{"id":"whats360user","status":"connected","phone":"201154257224"}],"success":true}');
+    $client = $this->client('{"count":1,"instances":[{"id":"whats360user","status":"connected","phone":"201000000009"}],"success":true}');
     $result = $client->listInstances();
     $this->assertTrue($result->ok);
     $this->assertSame('whats360user', $result->data['instances'][0]['id']);
