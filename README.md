@@ -38,14 +38,14 @@ Tested on Drupal 11.5.0 with Commerce 3.4.0 and PHP 8.4. PHP 8.3 and 8.4 are bot
 
 ## Install
 
-Until the drupal.org package is repackaged, install from Packagist or from the repository:
+Install from Packagist, from the repository, or from the drupal.org project page:
 
 ```bash
 composer require whats360/whats360-order-alerts
 drush en whats360_alerts
 ```
 
-The package on drupal.org (`drupal/whats360_alerts`, release 1.0.0) is being repackaged: its archive has the module files one directory too deep. Do not install that one until 1.0.1 is published. The GitHub tag `1.0.0` and the Packagist package above contain the same code, laid out correctly.
+From drupal.org, use the project https://www.drupal.org/project/whats360_alerts and then `drush en whats360_alerts`. Do not use the drupal.org project `whats360_order_alerts`: its 1.0.0 archive nests the module one directory too deep, so Drupal never sees the module. The GitHub tag `1.0.0` and the Packagist package above contain the same code, laid out correctly.
 
 Then:
 
